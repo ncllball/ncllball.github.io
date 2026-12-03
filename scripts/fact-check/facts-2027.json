@@ -2481,7 +2481,11 @@
   "teamABtoSeniors": 1350,
   "teamTeeKindy": 800,
   "allStarsPresenting": 5000,
-  "allStarsTeamSupporter": 750
+  "allStarsTeamSupporter": 750,
+  "approved": false,
+  "status": "draft: the 2027 planning model's numbers (Menu A/B drafts); the President has not approved them yet",
+  "flowsTo": "the sponsor menu and Helping Hub card on ncllball.com, the wiki's Sponsorship & Fundraising page, and the Sponsor Agreement script in the 2027 outreach log (it reads this block). When the President approves, update the numbers here and set approved to true.",
+  "checked": "2026-12-03"
  },
  "links": {
   "registrationPage": [
