@@ -167,7 +167,7 @@ for (const file of walk(CMS)) {
 	}
 }
 
-// ---- wiki copy (Start Here › NCLL Facts 2027, made by facts-to-wiki.js) ----
+// ---- wiki copy (Sources of Truth › NCLL Facts 2027, made by facts-to-wiki.js) ----
 if (factsArg < 0) {
 	const statePath = path.join(__dirname, "wiki-page.json");
 	const sha = require("crypto").createHash("sha256").update(fs.readFileSync(path.join(__dirname, "facts-2027.json"), "utf8").replace(/\r\n/g, "\n")).digest("hex").slice(0, 16);

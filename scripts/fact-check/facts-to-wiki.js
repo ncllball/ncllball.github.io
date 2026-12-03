@@ -1,4 +1,4 @@
-// Turns facts-2027.json into the read-only wiki page "NCLL Facts 2027" (Outline › Start Here).
+// Turns facts-2027.json into the read-only wiki page "NCLL Facts 2027" (Outline › Sources of Truth).
 //
 //   node scripts/fact-check/facts-to-wiki.js --out page.md     write the page's markdown
 //   node scripts/fact-check/facts-to-wiki.js --published <docId>  record that the page now matches this facts file

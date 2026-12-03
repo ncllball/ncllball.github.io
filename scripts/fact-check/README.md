@@ -20,7 +20,7 @@ Sports Connect is what families pay through, so check it often: a difference the
 |---|---|
 | `facts-2027.json` | The master: every 2027 division (fee, league age, birth dates, cap, SC close date), key dates (copied from the wiki's 2027 Season Dates), sponsor prices, key links, and banned or stale wording |
 | `check-facts.js` | Compares the pages against the facts. `node scripts/fact-check/check-facts.js [--md report.md] [--facts other.json]`. Exit 1 if there are errors |
-| `facts-to-wiki.js` | Makes the read-only wiki page *NCLL Facts 2027* (Start Here) from the file. `--out page.md` writes the markdown (paste it over the page); `--published <docId>` records the version in `wiki-page.json`. Draft sponsor prices show as "pending approval". `check-facts.js` warns when the page is older than the file |
+| `facts-to-wiki.js` | Makes the read-only wiki page *NCLL Facts 2027* (wiki › Sources of Truth) from the file. `--out page.md` writes the markdown (paste it over the page); `--published <docId>` records the version in `wiki-page.json`. Draft sponsor prices show as "pending approval". `check-facts.js` warns when the page is older than the file |
 | `CODEX-BRIEF.md` | The brief for Codex's review (the script plus the judgment checks a script can't do) |
 
 ## Checking Sports Connect against the facts
