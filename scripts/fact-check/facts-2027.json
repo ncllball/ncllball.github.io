@@ -2530,6 +2530,22 @@
   "pattern": "allstars|all-stars|summerball|winterball|sandlot",
   "why": "other programs (All-Stars tournament ages, Summerball, Winterball) have their own divisions"
  },
+ "volunteerRoles": {
+  "value": "Team volunteers are Head Coach, Assistant Coach and Team Manager. Team Manager is the logistics role (schedules, snacks, emails, paperwork), not the head coach.",
+  "source": "John (Registrar): email to NCLL Board and Key Volunteers, Jan 8, 2025 ('NCLL Registration Numbers - MUST READ Exciting!', registrar@, after raising it at the prior board meeting); confirmed 2026-12-01",
+  "checked": "2026-12-01",
+  "since": "2025 season (first Sports Connect season)",
+  "why": "Little League calls the head coach the 'Manager' and an assistant a 'Coach'. Using 'Team Manager' for the head coach confused families and diminished the role parents understand as Team Manager (the team-parent role); some parents, especially moms, didn't sign up because 'Manager' wasn't the team-manager job they expected (John, 2026-12-01).",
+  "result": "Jan 8 volunteer sign-ups: 2022 45, 2023 66, 2024 60, 2025 125 (John credited Sports Connect's presentation and the clearer role names).",
+  "duties": {
+   "headCoach": "Evaluates players and drafts the roster; designs practice plans with the assistants; sets positions, lineups and strategy within Little League rules and equitable playing time; communicates with players, parents and the league; builds team spirit; works with the Team Manager so volunteer jobs (including umpires) are covered; attends required meetings and trainings.",
+   "assistantCoach": "Runs the Head Coach's practice plans and drills; base or dugout coach on game days; gives feedback and leads the team when the Head Coach is away.",
+   "teamManager": "Helps with pitch counts, scoring and other in-game admin; helps run the dugout; hands out uniforms and gear; collects team paperwork; plans the end-of-season party."
+  },
+  "oldRecords": "In older records (2016-2024 team sheets, sign-out sheets, Little League Data Center uploads) 'Manager' or role code M means the head coach and 'Coach' or C means an assistant. Little League's own rulebook and forms still say Manager.",
+  "sportsConnect": "Volunteer roles in Sports Connect: Head Coach, Assistant Coach, Team Manager (plus Board Member/Key Volunteer and NCLL Umpire, which are not team roles).",
+  "notes": "Also on the wiki: Board › Five-Year Vision & Opportunities ('Team Staff role restructure: Team Manager → Head Coach, Assistant Coach, Team Manager', from 'Board Onboarding — Ops Notes', June 2026). Gmail message id 19447598edb66608 (registrar@)."
+ },
  "teamFormation": {
   "value": "Friends are the starting point for team formation, with a disclaimer: one or two close friends can usually be honored, not a whole class or birthday-party list.",
   "source": "John (Registrar), 2026-11-06",

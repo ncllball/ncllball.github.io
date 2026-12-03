@@ -167,6 +167,15 @@ for (const file of walk(CMS)) {
 	}
 }
 
+// ---- wiki copy (Start Here › NCLL Facts 2027, made by facts-to-wiki.js) ----
+if (factsArg < 0) {
+	const statePath = path.join(__dirname, "wiki-page.json");
+	const sha = require("crypto").createHash("sha256").update(fs.readFileSync(path.join(__dirname, "facts-2027.json"), "utf8").replace(/\r\n/g, "\n")).digest("hex").slice(0, 16);
+	const state = fs.existsSync(statePath) ? JSON.parse(fs.readFileSync(statePath, "utf8")) : null;
+	if (!state || state.factsSha !== sha)
+		add("WARN", path.join(__dirname, "facts-2027.json"), 0, "the wiki page NCLL Facts 2027 is older than this file: run facts-to-wiki.js and update the page, then --published <docId>");
+}
+
 // ---- report ----
 const order = { ERROR: 0, WARN: 1 };
 issues.sort((a, b) => order[a.level] - order[b.level] || a.file.localeCompare(b.file) || a.line - b.line);
