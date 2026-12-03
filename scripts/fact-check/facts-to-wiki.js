@@ -66,7 +66,7 @@ const spendRows = Object.entries(spend).filter(([k]) => k !== "total").map(([k, 
 const out = [
 	`> **Read only.** This page is made from NCLL's facts file (\`scripts/fact-check/facts-2027.json\`), the one master copy of the league's 2027 decisions. Edits here are overwritten. To change a fact, ask the Registrar: it changes in the facts file first, then here, on the website and in Sports Connect.`,
 	``,
-	`*Made ${new Date().toISOString().slice(0, 10)} from facts file version \`${sha}\`. One of NCLL's three sources of truth, with* ***2027 Season Dates*** *(dates) and* ***Current Board of Directors & Key Volunteers*** *(who holds each role); see Welcome › How NCLL keeps its facts straight.*`,
+	`*Made ${new Date().toISOString().slice(0, 10)} from facts file version \`${sha}\`. One of NCLL's three sources of truth, with* [*2027 Season Dates*](https://wiki.ncllball.com/doc/2027-season-dates-aZ9q5fxsqb) *(dates) and* [*Current Board of Directors & Key Volunteers*](https://wiki.ncllball.com/doc/current-board-of-directors-key-volunteers-9ZZZYB1bh9) *(who holds each role); see* [*How NCLL keeps its facts straight*](https://wiki.ncllball.com/doc/welcome-to-the-ncll-wiki-TPVaQARWUD)*.*`,
 	``,
 	`## Baseball divisions`, ``, divisionTable("baseball"), ``,
 	`## Softball divisions`, ``, divisionTable("softball"), ``,
