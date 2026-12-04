@@ -49,6 +49,40 @@ function divisionTable(sport) {
 	return md.concat(notes.length ? ["", ...notes] : []).join("\n");
 }
 
+// One short block per division (no dates: those live on 2027 Season Dates): teams, days and times, fields, size, format, umpires, playoffs, rules.
+const st = (x) => (x && typeof x === "object" && x.status ? ` *(${x.status})*` : "");
+const list = (a) => (Array.isArray(a) ? a.join(", ") : a);
+const FIELD_LABEL = { games: "Games", home: "Home games", practice: "Practice", practice2026: "Practice (2026)", away: "Away" };
+function fieldsLine(f) {
+	f = v(f);
+	if (!f) return "";
+	if (typeof f !== "object") return f;
+	return Object.entries(FIELD_LABEL).filter(([k]) => f[k]).map(([k, lab]) => `${lab}: ${list(f[k])}`).join(" · ");
+}
+function divisionDetails(sport) {
+	const out = [];
+	for (const d of facts.programs[sport].divisions) {
+		const lines = [];
+		const add = (label, text) => { if (text !== undefined && text !== null && text !== "") lines.push(`* **${label}:** ${cell(text)}`); };
+		const teams = v(d.teams), cap = v(d.cap), roster = v(d.rosterSize);
+		add("Teams", [teams !== undefined ? `${teams} team${teams === 1 ? "" : "s"}` : "", cap ? `cap ${cap} players` : "", roster ? `roster ${roster}` : ""].filter(Boolean).join(" · "));
+		const gt = v(d.gameTimes);
+		add("Days", [list(v(d.days)), d.eventsPerWeek && `${v(d.eventsPerWeek)} games and practices a week`, gt && typeof gt === "object" ? Object.entries(gt).map(([k, t]) => `${k[0].toUpperCase()}${k.slice(1)}: ${t}`).join("; ") : gt].filter(Boolean).join(" · "));
+		add("Practices", v(d.practices));
+		add("Fields", fieldsLine(d.fields));
+		const fs = v(d.fieldSize);
+		add("Field size", fs && typeof fs === "object" ? `bases ${fs.basePath}; pitching ${fs.pitching}` : fs);
+		add("Format", v(d.format));
+		add("Umpires", v(d.umpires));
+		add("Playoffs", v(d.playoffs));
+		const rp = v(d.rulesPage);
+		if (rp && /^https?:/.test(rp)) add("Rules", `[${d.label} rules](${rp})`);
+		const s = (d.status || "current").replace(/^current\s*\((.*)\)$/, "$1");
+		out.push(`### ${d.label}${s && s !== "current" ? ` (${s})` : ""}`, "", ...lines, "");
+	}
+	return out.join("\n");
+}
+
 const sp = facts.sponsorship || {};
 const sponsor = sp.approved
 	? [`| Package | Price |`, `|---|---|`,
@@ -71,11 +105,10 @@ const out = [
 	`## Baseball divisions`, ``, divisionTable("baseball"), ``,
 	`## Softball divisions`, ``, divisionTable("softball"), ``,
 	`"Register by" is the date we ask families to register by; Sports Connect stays open until "Sign-ups close" if there's room.`, ``,
-	`## Key dates`, ``,
-	`* **Register by:** ${facts.dates.registerBy} (baseball AAA and Majors: ${facts.dates.registerByBaseballAAAMajors})`,
-	`* **Assessments, baseball:** ${facts.dates.assessmentsBaseball}`,
-	`* **Assessments, softball:** ${facts.dates.assessmentsSoftball}`,
-	``,
+	`## Baseball division details`, ``, divisionDetails("baseball"),
+	`## Softball division details`, ``, divisionDetails("softball"),
+	`## Dates`, ``,
+	`Every date (registration, assessments, practices, games, events) lives on [2027 Season Dates](https://wiki.ncllball.com/doc/2027-season-dates-aZ9q5fxsqb), the source of truth for dates. "Register by" and "Sign-ups close" above are registration settings, so they stay here.`, ``,
 	`## Money`, ``,
 	`* **Sibling discount:** ${v(m.siblingDiscount)}`,
 	`* **Sports Connect service fee:** ${v(m.scServiceFee)}`,
