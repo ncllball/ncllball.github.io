@@ -2475,7 +2475,21 @@
   "registerByBaseballAAAMajors": "Sunday, January 17, 2027",
   "assessmentsBaseball": "around Sat, Jan 23, 2027 (AAA, Majors)",
   "assessmentsSoftball": "around Sat, Feb 6, 2027 (AAA, Majors; Juniors has NO assessments)",
-  "teamAssignments": "per division: see each division's teamAssignment (from the 2027 Registration page's Team Assignments column / Key Dates, 2026-11-03). Upper divisions (AAA, Majors, Juniors) are set Feb 13-20 or mid-February; Tee Ball through AA and Intermediate in early to mid-March; baseball Seniors late April."
+  "teamAssignments": "per division: see each division's teamAssignment (from the 2027 Registration page's Team Assignments column / Key Dates, 2026-11-03). Upper divisions (AAA, Majors, Juniors) are set Feb 13-20 or mid-February; Tee Ball through AA and Intermediate in early to mid-March; baseball Seniors late April.",
+  "teamAssignmentsProof": {
+   "answer": "Team formation is per division, not one window for all. AAA, Majors and Juniors (baseball and softball): Feb 13-20 (mid-February). A, AA, Intermediate, softball A and AA: early March (A and AA the first week). Tee Ball and Kindy: mid-March. Baseball Seniors: late April. All estimates.",
+   "evidence": [
+    "Bulk email '2027 Baseball: Register, Board Roles, Key Dates' (Cole Parsons, VP Baseball), sent Nov 4, 2026 5:50 PM to 2026 baseball coaches: 170 sent, 130 read (Sports Connect Email Statistics). It says: 'Teams set (AAA, Majors & Juniors): Feb 13-20'. It gives no Feb date for any other division.",
+    "Registration Guide (tabid 2244720), Team Assignments column, and Registration Hub (tabid 2252643), Key Dates per division: AAA/Majors/Juniors Feb 13-20; Intermediate early March; A & AA first week of March; Tee Ball & Kindy mid-March; Seniors late April. The Team Formation card agrees: 'mid-Feb for AAA and Majors; early-mid March for Tee Ball through AA'.",
+    "Baseball Hub cards: AAA/Majors 'teams formed by about February 20'; A and AA 'teams form the first week of March' (commits 5790f64, 972748f, 21ac49a, Nov 1, 2026).",
+    "2026 actuals: A rosters went out the night of Mar 2, 2026; Kindy rosters mid-March 2026 (2026 Kindy coaches chat); Seniors settled Apr 19-21, 2026 (registrar mail 'Seniors baseball?')."
+   ],
+   "wrong": [
+    "2026-27 Season Proposed Dates sheet, ALL DATES row 40 'Team formations (all divisions)' Feb 13-20: a 52-week rollover of last year's upper-division window ('Shifted by 52 weeks'). The 'all divisions' label is wrong. 2027 Season Dates on the wiki copied it.",
+    "Coaches Hub (CMS/Resources/coaches-hub.html) Important Dates: 'AAA, Majors & Juniors Feb 13; A, AA & Intermediate Mar 1; Tee Ball & Kindy Mar 13; BB Seniors Apr 19'. Added in commit 92a6e79 (Nov 2, 2026) as 'last year's dates'. They are the 2026 dates; Mar 1, Mar 13 and Apr 19 are not 2027 dates."
+   ],
+   "checked": "2026-12-03"
+  }
  },
  "sponsorship": {
   "teamABtoSeniors": 1350,
@@ -2542,6 +2556,12 @@
  "skipDivisionTablesIn": {
   "pattern": "allstars|all-stars|summerball|winterball|sandlot",
   "why": "other programs (All-Stars tournament ages, Summerball, Winterball) have their own divisions"
+ },
+ "neighborhoods": {
+  "value": "Wallingford, Green Lake, Fremont, Phinney Ridge, Greenwood and Ballard",
+  "source": "ncllball.com: Registration hub ('serving Wallingford, Green Lake, Fremont, Phinney Ridge, Greenwood, and Ballard'), Registration page and About › History all agree (checked 2026-12-03 when John agreed to add it)",
+  "checked": "2026-12-03",
+  "why": "posts and ads name the neighborhoods; old ad copy disagreed (2022 listed Ballard, 2023 didn't). Who can play is set by the league boundary and school rules on the Registration hub, not the neighborhood names."
  },
  "volunteerRoles": {
   "value": "Team volunteers are Head Coach, Assistant Coach and Team Manager. Team Manager is the logistics role (schedules, snacks, emails, paperwork), not the head coach.",
