@@ -122,6 +122,7 @@ const out = [
 	`* **Forming teams:** ${v(facts.teamFormation)}`,
 	`* **Pitching:** ${v(facts.pitching)}`,
 	`* **Paperwork season:** ${v(facts.notes.paperworkSeason)}`,
+	...(facts.names ? [``, `## Names`, ``, ...Object.values(facts.names).map((n) => `* **${v(n)}**${n.yearForm ? `; for a specific year, ${n.yearForm}` : ""}. ${n.why ? n.why[0].toUpperCase() + n.why.slice(1) + "." : ""}`)] : []),
 ].join("\n");
 
 const file = arg("--out");

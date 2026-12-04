@@ -2499,6 +2499,15 @@
   "ga4": "G-RWR33H14KS",
   "utmCampaign": "2027-registration"
  },
+ "names": {
+  "summerball": {
+   "value": "Summerball",
+   "yearForm": "Summerball27 (two-digit year, no space), e.g. Summerball27 for the 2027 summer program",
+   "why": "one word, the league's name for its summer program; matches the website (Summerball, Summerball27)",
+   "source": "John (Registrar), 2026-12-03",
+   "checked": "2026-12-03"
+  }
+ },
  "staleOrBanned": [
   {
    "text": "unisex",
@@ -2524,6 +2533,10 @@
   {
    "text": "registration-2027",
    "why": "wrong UTM campaign spelling; use 2027-registration"
+  },
+  {
+   "text": "Summer Ball",
+   "why": "the program is Summerball (one word); a specific year is Summerball27 (John 2026-12-03)"
   }
  ],
  "skipDivisionTablesIn": {
