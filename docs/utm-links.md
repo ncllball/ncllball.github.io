@@ -38,6 +38,8 @@ GA only sees visitors who click "Accept All Cookies" on the OneTrust banner, so 
 
 Already-printed QR codes can't change; tag the next print run.
 
+**QR codes go through NCLL links** (since 2026-12-03): a printed code points to `https://ncllball.github.io/QR/go/<name>/`, which counts the scan (GA event `qr_scan`) and forwards to the tagged page. The list is `scripts/qr/links.json`; build with `python -I scripts/qr/qr-build.py`. These forwarders are the one place a github.io page sends tagged links to ncllball.com: the tags are the point. Guide for role holders: Outline › League Reference › QR Codes.
+
 ## Reading the results
 
 GA4 › Reports › Acquisition › Traffic acquisition, set the dimension to **Session campaign** (or Session source / medium). The **`registration_started`** key event shows how many of those visitors went on to start registering: it's a page view in the registration app (URL contains `/83437/available-programs`), where "Register Now" takes logged-in families. The registration app reports to the same GA4 property, but checkout and the confirmation page aren't tracked, so count completed registrations in Sports Connect.
