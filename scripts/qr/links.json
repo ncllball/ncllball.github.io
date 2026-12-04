@@ -4,30 +4,45 @@
   {
    "slug": "register",
    "to": "https://www.ncllball.com/Default.aspx?tabid=2244720",
-   "utm": { "campaign": "2027-registration" },
+   "utm": {
+    "campaign": "2027-registration"
+   },
    "use": "General registration QR: flyers, posters, banners",
    "owner": "Registrar"
   },
   {
    "slug": "yard-sign",
    "to": "https://www.ncllball.com/Default.aspx?tabid=2244720",
-   "utm": { "campaign": "2027-registration", "content": "yard-sign" },
+   "utm": {
+    "campaign": "2027-registration",
+    "content": "yard-sign"
+   },
    "use": "Registration yard signs (from the 2028 print run on; the 2027 signs are already printed)",
    "owner": "Comms"
   },
   {
    "slug": "volunteer",
    "to": "https://www.ncllball.com/Default.aspx?tabid=2117276",
-   "utm": { "campaign": "2027-volunteers" },
+   "utm": {
+    "campaign": "2027-volunteers"
+   },
    "use": "Volunteer recruiting: info night, thank-you night, field signs",
    "owner": "Comms"
   },
   {
    "slug": "donate",
    "to": "https://www.ncllball.com/Default.aspx?tabid=2120379",
-   "utm": { "campaign": "2027-donations" },
+   "utm": {
+    "campaign": "2027-donations"
+   },
    "use": "Donations page (all ways to give). The Venmo QR stays separate: it opens the Venmo app directly",
    "owner": "Treasurer"
+  },
+  {
+   "slug": "swag",
+   "to": "https://protimesports.chipply.com/NorthCentralLittleLeagueSpiritWear/?action=viewall",
+   "use": "NCLL spirit wear store (Protime/Chipply). Replaces the old bit.ly code",
+   "owner": "Uniforms"
   }
  ]
 }
