@@ -7,6 +7,7 @@
 //   ERROR  a division row in a table whose Fee / League Age / Birth Date Range / Cap column
 //          disagrees with the facts (sport comes from the nearest heading, caption or label above
 //          the table, or the file path)
+//   ERROR  a fact value in facts-2027.json that is a guess ("presumed", "not confirmed", "unconfirmed")
 //   WARN   banned or stale wording anywhere on a page (facts.staleOrBanned)
 //   WARN   a "register by <date>" that isn't one of the agreed dates
 // It only reads files. Judgment checks (prose, links, tone) are for the reviewer: see CODEX-BRIEF.md.
@@ -165,6 +166,25 @@ for (const file of walk(CMS)) {
 		if (!agreed.some((a) => m[2].toLowerCase().replace(".", "").startsWith(a)))
 			add("WARN", file, 0, `"register by ${m[2]}" isn't one of the agreed dates (${facts.dates.registerBy}; baseball AAA/Majors ${facts.dates.registerByBaseballAAAMajors})`);
 	}
+}
+
+// ---- the facts file itself: no guesses ----
+// A source of truth says nothing rather than guess (John, 2026-12-07: the Tee Ball "presumed 60" line).
+{
+	const HEDGE = /\bpresumed\b|\bnot (independently )?confirmed\b|\bunconfirmed\b/i;
+	const SKIP = new Set(["source", "sources", "why", "page", "checked", "pulled", "_about", "unlessNear", "staleOrBanned"]); // notes about a fact, not the fact
+	const walk = (o, at) => {
+		if (o && typeof o === "object") {
+			for (const [k, x] of Object.entries(o)) {
+				if (!SKIP.has(k)) {
+					if (typeof x === "string" && HEDGE.test(x))
+						add("ERROR", factsArg > 0 ? process.argv[factsArg + 1] : path.join(__dirname, "facts-2027.json"), 0, `${at}.${k} is a guess ("${x.match(HEDGE)[0]}"): settle it or leave the fact out`);
+				}
+				if (!SKIP.has(k)) walk(x, `${at}.${k}`);
+			}
+		}
+	};
+	walk(facts, "facts");
 }
 
 // ---- wiki copy (Sources of Truth › NCLL Facts 2027, made by facts-to-wiki.js) ----

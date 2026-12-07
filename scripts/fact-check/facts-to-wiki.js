@@ -71,7 +71,7 @@ function divisionDetails(sport) {
 		add("Practices", v(d.practices));
 		add("Fields", fieldsLine(d.fields));
 		const fs = v(d.fieldSize);
-		add("Field size", fs && typeof fs === "object" ? `bases ${fs.basePath}; pitching ${fs.pitching}` : fs);
+		add("Field size", fs && typeof fs === "object" ? `bases ${fs.basePath}; pitching ${fs.pitching}${fs.fairBallArc ? `; fair-ball arc ${fs.fairBallArc}` : ""}` : fs);
 		add("Format", v(d.format));
 		add("Umpires", v(d.umpires));
 		add("Playoffs", v(d.playoffs));
@@ -122,6 +122,7 @@ const out = [
 	`* **Team volunteers:** ${v(facts.volunteerRoles)}`,
 	`* **Forming teams:** ${v(facts.teamFormation)}`,
 	`* **Pitching:** ${v(facts.pitching)}`,
+	...(facts.fieldSizes ? [`* **Field sizes:** ${v(facts.fieldSizes)}`] : []),
 	`* **Paperwork season:** ${v(facts.notes.paperworkSeason)}`,
 	...(facts.names ? [``, `## Names`, ``, ...Object.values(facts.names).map((n) => `* **${v(n)}**${n.yearForm ? `; for a specific year, ${n.yearForm}` : ""}. ${n.why ? n.why[0].toUpperCase() + n.why.slice(1) + "." : ""}`)] : []),
 ].join("\n");

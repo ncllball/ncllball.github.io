@@ -167,11 +167,12 @@
      },
      "fieldSize": {
       "value": {
-       "basePath": "60 ft (Little League also allows 50 ft for Tee Ball; NCLL presumed 60, not independently confirmed)",
-       "pitching": "none (tee only)"
+       "basePath": "50 ft at Upper Ross (Little League's Tee Ball option, chosen by NCLL); 60 ft where a field is already set up that way",
+       "pitching": "none (tee only)",
+       "fairBallArc": "10 ft from home plate: a hit must go past it to be in play; anything shorter is foul and goes back on the tee. No need to mark it: picture a 10-ft string held at the point of home plate and swung from foul line to foul line."
       },
-      "source": "LL Rule 1.04; Outline › Programs › Division Rules (B1/B2)",
-      "checked": "2026-11-11"
+      "source": "NCLL decision 2026-12-07 (Registrar): Little League allows 60 ft or, by the local board's choice, 50 ft for Tee Ball (Rule 1.04; LL Field Layout, Major/Minor Baseball: 'Tee Ball base paths may be 50 feet'). Upper Ross is set up by NCLL volunteers, not Seattle Parks (Parks permits 2022-2025 cover only Ross Lower Ballfield, at 60 ft). Arc matches Kindy's 10-ft rule on the same field.",
+      "checked": "2026-12-07"
      }
     },
     {
@@ -2675,6 +2676,11 @@
    }
   },
   "replaced": "The old page (r3) had an 'Early Season Ramp' week-by-week table that matched no cited rule; John: the ramp is District 8's, so the page now shows District 8's per-game caps before May 1."
+ },
+ "fieldSizes": {
+  "value": "12 and under play on 60-foot bases, Little League's standard diamond from Tee Ball through Majors. Tee Ball can play at 60 ft when a field is already set up that way, or at 50 ft: Little League lets each league's board choose a 50-ft infield for Tee Ball (Rule 1.04), and NCLL allows it; at Upper Ross, which our volunteers set up, Tee Ball plays at 50 ft. Kindy plays at 45 ft even though its players are older, because Kindy is where pitching starts (a coach pitching from one knee at 35 ft): a moving ball is harder to hit, so more balls stay in the infield, and a shorter infield keeps those plays possible for hitters and fielders. District 8 approved Kindy as a local pilot in 2024.",
+  "source": "LL Rule 1.04 and Field Layout (Major/Minor Baseball); Kindy Coach Pitch Rules 2024 pilot and 2026 meeting doc (45 ft / 35 ft); NCLL decision 2026-12-07 for Tee Ball at Upper Ross",
+  "checked": "2026-12-07"
  },
  "money": {
   "siblingDiscount": {
