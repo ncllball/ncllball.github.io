@@ -78,7 +78,7 @@ JSON shape (draft / edit):
   }
 
 Login:
-  Set SC_EMAIL and SC_PASSWORD for automatic Stack Sports login.
+  Set SC_REGISTRAR_EMAIL and SC_REGISTRAR_PASSWORD for automatic Stack Sports login.
 `);
   process.exit(exitCode);
 }
@@ -151,8 +151,8 @@ function editUrl(newsid = "") {
 
 async function waitForTarget(page, targetPattern, targetUrl, waitMs) {
   const deadline = Date.now() + waitMs;
-  const email = process.env.SC_EMAIL;
-  const password = process.env.SC_PASSWORD;
+  const email = process.env.SC_REGISTRAR_EMAIL;
+  const password = process.env.SC_REGISTRAR_PASSWORD;
   let lastUrl = "";
   let emailSubmitted = false;
   let passwordSubmitted = false;
@@ -175,7 +175,7 @@ async function waitForTarget(page, targetPattern, targetUrl, waitMs) {
           })
           .catch(() => null);
         if (emailInput) {
-          console.log("Email form detected; entering SC_EMAIL.");
+          console.log("Email form detected; entering SC_REGISTRAR_EMAIL.");
           await emailInput.fill(email);
           await page.getByRole("button", { name: /continue|next|sign in|log in/i }).first().click();
           emailSubmitted = true;
@@ -203,7 +203,7 @@ async function waitForTarget(page, targetPattern, targetUrl, waitMs) {
           })
           .catch(() => null);
         if (passwordInput) {
-          console.log("Password form detected; entering SC_PASSWORD.");
+          console.log("Password form detected; entering SC_REGISTRAR_PASSWORD.");
           await passwordInput.fill(password);
           await page.getByRole("button", { name: /continue|next|sign in|log in/i }).first().click();
           passwordSubmitted = true;

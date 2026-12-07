@@ -19,7 +19,7 @@
  *   --help
  *
  * Login:
- *   Set SC_EMAIL and SC_PASSWORD env vars for auto-login.
+ *   Set SC_REGISTRAR_EMAIL and SC_REGISTRAR_PASSWORD env vars for auto-login.
  *   One browser session is shared across all modules in the phase.
  *   Revision markers are bumped in memory; disk is written only after a successful save.
  */
@@ -77,7 +77,7 @@ Module map:
   mid=2270767  right column      (volunteer ask or champions photo)
   mid=2345998  right persistent  (past champions — year-round, update once per year)
 
-Login: set SC_EMAIL and SC_PASSWORD env vars for auto-login.
+Login: set SC_REGISTRAR_EMAIL and SC_REGISTRAR_PASSWORD env vars for auto-login.
 `);
   process.exit(code);
 }
@@ -236,7 +236,7 @@ async function syncModule(page, { file, mid }, html, args, isFirst) {
   await page.goto(editUrl, { waitUntil: "domcontentloaded", timeout: 60000 });
 
   if (isFirst) {
-    await waitForLogin(page, editUrl, process.env.SC_EMAIL, process.env.SC_PASSWORD);
+    await waitForLogin(page, editUrl, process.env.SC_REGISTRAR_EMAIL, process.env.SC_REGISTRAR_PASSWORD);
     if (!/ctl=Edit/i.test(page.url())) {
       await page.goto(editUrl, { waitUntil: "domcontentloaded", timeout: 60000 });
     }

@@ -23,8 +23,8 @@ function discoverCmsTarget(html) {
 
 async function waitForEditor(page, editUrl, waitLoginMs) {
   const deadline = Date.now() + waitLoginMs;
-  const email = process.env.SC_EMAIL;
-  const password = process.env.SC_PASSWORD;
+  const email = process.env.SC_REGISTRAR_EMAIL;
+  const password = process.env.SC_REGISTRAR_PASSWORD;
   let emailSubmitted = false;
   let passwordSubmitted = false;
   let lastUrl = "";

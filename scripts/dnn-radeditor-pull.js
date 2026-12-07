@@ -187,7 +187,7 @@ async function main() {
 
   try {
     await page.goto(editUrl, { waitUntil: "domcontentloaded", timeout: 60000 });
-    await waitForManualLogin(page, editUrl, args.waitLoginMs, process.env.SC_EMAIL, process.env.SC_PASSWORD);
+    await waitForManualLogin(page, editUrl, args.waitLoginMs, process.env.SC_REGISTRAR_EMAIL, process.env.SC_REGISTRAR_PASSWORD);
 
     if (!/ctl=Edit/i.test(page.url())) {
       await page.goto(editUrl, { waitUntil: "domcontentloaded", timeout: 60000 });

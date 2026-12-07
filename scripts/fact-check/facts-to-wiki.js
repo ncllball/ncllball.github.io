@@ -118,6 +118,7 @@ const out = [
 	`| Area | Share |`, `|---|---|`, ...spendRows, ``,
 	`## Sponsor prices`, ``, sponsor, ``,
 	`## Teams and play`, ``,
+	...(facts.neighborhoods ? [`* **Neighborhoods we serve:** ${v(facts.neighborhoods)}. Who can play is set by the boundary and school rules on the Registration hub.`] : []),
 	`* **Team volunteers:** ${v(facts.volunteerRoles)}`,
 	`* **Forming teams:** ${v(facts.teamFormation)}`,
 	`* **Pitching:** ${v(facts.pitching)}`,

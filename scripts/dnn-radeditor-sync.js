@@ -44,7 +44,7 @@ Options:
 
 Login:
   The profile is cleared before each run by default so the Stack Sports login form always appears.
-  Use --keep-profile to reuse a cached session. Pass SC_EMAIL and SC_PASSWORD for auto-login.
+  Use --keep-profile to reuse a cached session. Pass SC_REGISTRAR_EMAIL and SC_REGISTRAR_PASSWORD for auto-login.
 
 Examples:
   node scripts/dnn-radeditor-sync.js CMS/Season/2027/summerball27/summerball-faq.html
@@ -195,14 +195,14 @@ async function waitForManualLogin(page, editUrl, waitLoginMs, email, password) {
 }
 
 async function maybeAutoLogin(page) {
-  const email = process.env.SC_EMAIL;
-  const password = process.env.SC_PASSWORD;
+  const email = process.env.SC_REGISTRAR_EMAIL;
+  const password = process.env.SC_REGISTRAR_PASSWORD;
   if (!email || !password) return false;
 
   const emailInput = page.locator('input[name="email"], input[type="email"], input[placeholder*="Email" i]').first();
   if (!(await emailInput.count().catch(() => 0))) return false;
 
-  console.log("Login form detected; using SC_EMAIL/SC_PASSWORD from environment.");
+  console.log("Login form detected; using SC_REGISTRAR_EMAIL/SC_REGISTRAR_PASSWORD from environment.");
   await emailInput.fill(email);
   await page.getByRole("button", { name: /continue|next|sign in|log in/i }).first().click();
 
@@ -227,7 +227,7 @@ async function runBind(args) {
   // Navigate to any DNN edit page to trigger login
   const loginUrl = `https://www.ncllball.com/Default.aspx?tabid=2111980&ctl=Edit&mid=2202640`;
   await page.goto(loginUrl, { waitUntil: "domcontentloaded", timeout: 60000 });
-  await waitForManualLogin(page, loginUrl, args.waitLoginMs, process.env.SC_EMAIL, process.env.SC_PASSWORD);
+  await waitForManualLogin(page, loginUrl, args.waitLoginMs, process.env.SC_REGISTRAR_EMAIL, process.env.SC_REGISTRAR_PASSWORD);
 
   const { endpoint } = await browser.bind("ncll-cms", { workspaceDir: process.cwd() });
   fs.writeFileSync(ENDPOINT_FILE, endpoint, "utf8");
@@ -319,7 +319,7 @@ async function main() {
     console.log(`Mode: ${args.save ? "SAVE" : "DRY RUN - no save button click"}`);
 
     await page.goto(editUrl, { waitUntil: "domcontentloaded", timeout: 60000 });
-    await waitForManualLogin(page, editUrl, args.waitLoginMs, process.env.SC_EMAIL, process.env.SC_PASSWORD);
+    await waitForManualLogin(page, editUrl, args.waitLoginMs, process.env.SC_REGISTRAR_EMAIL, process.env.SC_REGISTRAR_PASSWORD);
 
     if (!/ctl=Edit/i.test(page.url())) {
       await page.goto(editUrl, { waitUntil: "domcontentloaded", timeout: 60000 });
