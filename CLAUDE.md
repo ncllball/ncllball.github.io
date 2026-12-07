@@ -2,7 +2,7 @@
 
 ## What the site is for
 
-North Central Little League (Seattle) is limited by the fields available to it and is close to capacity, so the goal isn't growth: it's keeping the league its current size while improving the experience for players, parents and volunteers. The website is a vehicle for that. Most families read it on phones, so content has to read well on mobile. (Kept from the old `.github/copilot-instructions.md`, retired 2026-10-29.)
+North Central Little League (Seattle) registers as many kids as it can every year, adding players until time runs out or the fields can't take more. Field capacity is a real limit but hasn't been hit yet. Alongside that, the goal is a better experience for players, parents and volunteers. The website is a vehicle for that. Most families read it on phones, so content has to read well on mobile. (Kept from the old `.github/copilot-instructions.md`, retired 2026-10-29.)
 
 ## Repo Layout: CMS/ vs everything else
 
