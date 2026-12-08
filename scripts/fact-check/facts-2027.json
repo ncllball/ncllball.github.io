@@ -2536,6 +2536,13 @@
    "why": "one word, the league's name for its summer program; matches the website (Summerball, Summerball27)",
    "source": "John (Registrar), 2026-12-03",
    "checked": "2026-12-03"
+  },
+  "winterball": {
+   "value": "Winterball",
+   "yearForm": "Winterball27 (two-digit year, no space), e.g. Winterball27 for winter training before the 2027 season",
+   "why": "one word, the league's name for its NCLL-run winter training; Sports Connect programs follow it (Winterball27 - BASEBALL - AAA/Majors Training)",
+   "source": "John (Registrar), 2026-12-08",
+   "checked": "2026-12-08"
   }
  },
  "staleOrBanned": [
