@@ -41,9 +41,10 @@
       "checked": "2026-11-05"
      },
      "scClose": {
-      "value": "2027-05-01",
-      "source": "Sports Connect closeRegistration",
-      "checked": "2026-11-05"
+      "value": "2027-03-22",
+      "note": "Hard close 11:59 PM; waitlist only after (was 2027-05-01)",
+      "source": "Sports Connect closeRegistration (set 2026-12-08: hard close decided by John from 2025-2026 sign-up timing)",
+      "checked": "2026-12-08"
      },
      "registerBy": {
       "value": "2027-01-31",
@@ -212,9 +213,10 @@
       "checked": "2026-11-05"
      },
      "scClose": {
-      "value": "2027-05-19",
-      "source": "Sports Connect closeRegistration",
-      "checked": "2026-11-05"
+      "value": "2027-03-22",
+      "note": "Hard close 11:59 PM; waitlist only after (was 2027-05-19)",
+      "source": "Sports Connect closeRegistration (set 2026-12-08: hard close decided by John from 2025-2026 sign-up timing)",
+      "checked": "2026-12-08"
      },
      "registerBy": {
       "value": "2027-01-31",
@@ -396,9 +398,10 @@
       "checked": "2026-11-05"
      },
      "scClose": {
-      "value": "2027-05-01",
-      "source": "Sports Connect closeRegistration",
-      "checked": "2026-11-05"
+      "value": "2027-03-01",
+      "note": "Hard close 11:59 PM; waitlist only after (was 2027-05-01)",
+      "source": "Sports Connect closeRegistration (set 2026-12-08: hard close decided by John from 2025-2026 sign-up timing)",
+      "checked": "2026-12-08"
      },
      "registerBy": {
       "value": "2027-01-31",
@@ -576,9 +579,10 @@
       "checked": "2026-11-05"
      },
      "scClose": {
-      "value": "2027-05-01",
-      "source": "Sports Connect closeRegistration",
-      "checked": "2026-11-05"
+      "value": "2027-03-01",
+      "note": "Hard close 11:59 PM; waitlist only after (was 2027-05-01)",
+      "source": "Sports Connect closeRegistration (set 2026-12-08: hard close decided by John from 2025-2026 sign-up timing)",
+      "checked": "2026-12-08"
      },
      "registerBy": {
       "value": "2027-01-31",
@@ -773,9 +777,10 @@
       "checked": "2026-11-05"
      },
      "scClose": {
-      "value": "2027-05-01",
-      "source": "Sports Connect closeRegistration",
-      "checked": "2026-11-05"
+      "value": "2027-03-01",
+      "note": "Hard close 11:59 PM; waitlist only after (was 2027-05-01)",
+      "source": "Sports Connect closeRegistration (set 2026-12-08: hard close decided by John from 2025-2026 sign-up timing)",
+      "checked": "2026-12-08"
      },
      "registerBy": {
       "value": "2027-01-17",
@@ -982,9 +987,10 @@
       "checked": "2026-11-05"
      },
      "scClose": {
-      "value": "2027-05-01",
-      "source": "Sports Connect closeRegistration",
-      "checked": "2026-11-05"
+      "value": "2027-03-01",
+      "note": "Hard close 11:59 PM; waitlist only after (was 2027-05-01)",
+      "source": "Sports Connect closeRegistration (set 2026-12-08: hard close decided by John from 2025-2026 sign-up timing)",
+      "checked": "2026-12-08"
      },
      "registerBy": {
       "value": "2027-01-17",
@@ -1193,9 +1199,10 @@
       "checked": "2026-11-05"
      },
      "scClose": {
-      "value": "2027-05-01",
-      "source": "Sports Connect closeRegistration",
-      "checked": "2026-11-05"
+      "value": "2027-03-01",
+      "note": "Hard close 11:59 PM; waitlist only after (was 2027-05-01)",
+      "source": "Sports Connect closeRegistration (set 2026-12-08: hard close decided by John from 2025-2026 sign-up timing)",
+      "checked": "2026-12-08"
      },
      "registerBy": {
       "value": "2027-01-31",
@@ -1355,9 +1362,10 @@
       "checked": "2026-11-05"
      },
      "scClose": {
-      "value": "2027-05-01",
-      "source": "Sports Connect closeRegistration",
-      "checked": "2026-11-05"
+      "value": "2027-03-01",
+      "note": "Hard close 11:59 PM; waitlist only after (was 2027-05-01)",
+      "source": "Sports Connect closeRegistration (set 2026-12-08: hard close decided by John from 2025-2026 sign-up timing)",
+      "checked": "2026-12-08"
      },
      "registerBy": {
       "value": "2027-01-31",
@@ -1649,9 +1657,10 @@
       "checked": "2026-11-05"
      },
      "scClose": {
-      "value": "2027-03-01",
-      "source": "Sports Connect closeRegistration",
-      "checked": "2026-11-05"
+      "value": "2027-03-22",
+      "note": "Hard close 11:59 PM; waitlist only after (was 2027-03-01)",
+      "source": "Sports Connect closeRegistration (set 2026-12-08: hard close decided by John from 2025-2026 sign-up timing)",
+      "checked": "2026-12-08"
      },
      "registerBy": {
       "value": "2027-01-31",
@@ -2490,6 +2499,12 @@
     "Coaches Hub (CMS/Resources/coaches-hub.html) Important Dates: 'AAA, Majors & Juniors Feb 13; A, AA & Intermediate Mar 1; Tee Ball & Kindy Mar 13; BB Seniors Apr 19'. Added in commit 92a6e79 (Nov 2, 2026) as 'last year's dates'. They are the 2026 dates; Mar 1, Mar 13 and Apr 19 are not 2027 dates."
    ],
    "checked": "2026-12-03"
+  },
+  "hardClose": {
+   "value": "Mon 2027-03-01 11:59 PM for most divisions; Mon 2027-03-22 for Tee Ball, Kindy and Softball A; Seniors baseball 2027-06-25, Seniors softball 2027-06-01",
+   "note": "Soft close = \"please register by\" (Jan 17 baseball AAA/Majors, Jan 31 everyone else). Hard close = Sports Connect stops sign-ups, then waitlist only. Chosen to match 2025-2026 sign-up timing: older divisions are fully signed up by Mar 1; the youngest start last and keep signing up through March.",
+   "source": "John (Registrar) 2026-12-08; Ops Board Division Season Tracker",
+   "checked": "2026-12-08"
   }
  },
  "sponsorship": {
