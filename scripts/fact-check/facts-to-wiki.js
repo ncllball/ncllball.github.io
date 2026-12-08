@@ -90,7 +90,7 @@ const sponsor = sp.approved
 		`| One team, Tee Ball or Kindy | ${money(sp.teamTeeKindy)} |`,
 		`| All-Stars presenting sponsor | ${money(sp.allStarsPresenting)} |`,
 		`| All-Stars team supporter | ${money(sp.allStarsTeamSupporter)} |`].join("\n")
-	: `**Pending approval.** The 2027 sponsor prices are drafts until the President approves them; they'll show here then. Past prices: Sponsorship & Fundraising › Sponsor Prices.`;
+	: `**Pending approval.** The 2027 sponsor prices are drafts until the President approves them; they'll show here then. Past prices: ask Sponsorships (sponsorships@ncllball.com).`;
 
 const m = facts.money || {};
 const don = v(m.donationLevels) || {};
