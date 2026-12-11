@@ -5024,6 +5024,160 @@
    ],
    "source": "Yearly 'NCLL Registration Data' sheets (Little League Data Center exports) for 2007-2024; Ops Board ncll.db (Sports Connect pull, 2026-12-11) for 2025-2026; team check against data/history/history.db; scripts in Ops Board data/history/loader/ (divteams*.py, divage_test.py, divfinal.py)",
    "checked": "2026-12-11"
+  },
+  "labels": {
+   "how": "Every way a division has been written in NCLL's registration records (yearly Little League sheets 2007-2026: team names; Sports Connect division names 2025-2027; league history database), and the division it is today. League ages are as written in that year's Sports Connect division name; earlier years don't record them. Age ranges can change from year to year. Not divisions: Jamboree (end-of-season event), ZZ TEST and 'NCLL Test Organization' programs. Numeric Little League codes: see codes.byYear.",
+   "value": [
+    {
+     "today": "Tee Ball",
+     "writtenAs": "TEE BALL · T-Ball · Tee-ball Division · BB26TBALL",
+     "years": "2009–2027",
+     "leagueAge": {
+      "2025": "5–6",
+      "2026": "5–6",
+      "2027": "5–6"
+     }
+    },
+    {
+     "today": "Kindy",
+     "writtenAs": "Kinder CP · KCP · Kindergarten Coach Pitch · BB26KCP",
+     "years": "2023–2027",
+     "leagueAge": {
+      "2025": "6–7",
+      "2026": "6–7",
+      "2027": "6–7"
+     }
+    },
+    {
+     "today": "A Baseball",
+     "writtenAs": "78ers · A (78ers) · A - Division BASEBALL · BB26A",
+     "years": "2014–2027",
+     "leagueAge": {
+      "2025": "7–8",
+      "2026": "7–8",
+      "2027": "7–8"
+     }
+    },
+    {
+     "today": "AA Baseball",
+     "writtenAs": "89ers · AA (89ers) · AA - Division BASEBALL · BB26AA",
+     "years": "2010–2027",
+     "leagueAge": {
+      "2025": "8–9",
+      "2026": "8–9",
+      "2027": "8–9"
+     }
+    },
+    {
+     "today": "AAA Baseball",
+     "writtenAs": "Minors · AAA (Minors) · AAA - Division BASEBALL · BB26AAA · NCLL26BBAAA",
+     "years": "2010–2027",
+     "leagueAge": {
+      "2025": "10–11",
+      "2026": "10–11",
+      "2027": "9–11"
+     }
+    },
+    {
+     "today": "Majors Baseball",
+     "writtenAs": "MAJORS · Majors - Division BASEBALL · BB26MAJ · NCLL26BBMAJ",
+     "years": "2010–2027",
+     "leagueAge": {
+      "2025": "11–12",
+      "2026": "11–12",
+      "2027": "10–12"
+     }
+    },
+    {
+     "today": "Intermediate Baseball",
+     "writtenAs": "Intermediate - Division BASEBALL",
+     "years": "2027",
+     "leagueAge": {
+      "2027": "13"
+     }
+    },
+    {
+     "today": "Juniors Baseball",
+     "writtenAs": "JRS · Jr.s · Juniors - Division BASEBALL · BB26JUNIOR",
+     "years": "2009–2027",
+     "leagueAge": {
+      "2025": "13–14",
+      "2026": "13–14",
+      "2027": "13–14"
+     }
+    },
+    {
+     "today": "Seniors Baseball",
+     "writtenAs": "SENIORS · Seniors - Division BASEBALL",
+     "years": "2009–2027",
+     "leagueAge": {
+      "2025": "15–16",
+      "2026": "15–16",
+      "2027": "15–16"
+     }
+    },
+    {
+     "today": "A Softball",
+     "writtenAs": "A Division SOFTBALL · SB26A · Softball League Age 7-9 (2021, combined with AA)",
+     "years": "2021–2027",
+     "leagueAge": {
+      "2025": "6–8",
+      "2026": "6–8",
+      "2027": "6–8"
+     }
+    },
+    {
+     "today": "AA Softball",
+     "writtenAs": "AA Division SOFTBALL · SB26AA",
+     "years": "2025–2027",
+     "leagueAge": {
+      "2025": "7–9",
+      "2026": "7–9",
+      "2027": "7–9"
+     }
+    },
+    {
+     "today": "AAA Softball",
+     "writtenAs": "MINORS S · AAA Division SOFTBALL · SB26AAA · AAASB · Softball League Age 10-12 (2021, combined with Majors)",
+     "years": "2010–2027",
+     "leagueAge": {
+      "2025": "9–11",
+      "2026": "9–11",
+      "2027": "9–11"
+     }
+    },
+    {
+     "today": "Majors Softball",
+     "writtenAs": "MAJORS · MajSB · Majors Division SOFTBALL · SB26MAJ",
+     "years": "2010–2027",
+     "leagueAge": {
+      "2025": "10–12",
+      "2026": "10–12",
+      "2027": "10–12"
+     }
+    },
+    {
+     "today": "Juniors Softball",
+     "writtenAs": "JUNIORS · JrSB · SB26JR · Junior Division SOFTBALL",
+     "years": "2009–2027",
+     "leagueAge": {
+      "2025": "12–14",
+      "2026": "12–14",
+      "2027": "12–14"
+     }
+    },
+    {
+     "today": "Seniors Softball",
+     "writtenAs": "Senior Division SOFTBALL",
+     "years": "2025–2026",
+     "leagueAge": {
+      "2025": "13–16",
+      "2026": "13–16"
+     }
+    }
+   ],
+   "source": "Ops Board: yearly LL sheets team names (data/history/loader/divteams*.py), ncll.db Sports Connect division names (pull 2026-12-11), history.db; old names confirmed by John 2026-12-11",
+   "checked": "2026-12-11"
   }
  }
 }

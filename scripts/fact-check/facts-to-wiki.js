@@ -135,7 +135,12 @@ function divisionHistory() {
 	const h = facts.divisionHistory;
 	if (!h) return [];
 	const lines = [``, `## Division history`, ``];
-	if (h.oldNames) {
+	if (h.labels) {
+		lines.push(`**How each division has been written, and what it is today.** From the registration records (Little League sheets 2007–2026, Sports Connect 2025–2027). League ages are as written in that year's Sports Connect division name; earlier years don't record them, and age ranges can change from year to year.`, ``,
+			`| Today | Written as | Years | League age 2025 | 2026 | 2027 |`, `|---|---|---|---|---|---|`,
+			...h.labels.value.map((r) => `| **${r.today}** | ${r.writtenAs} | ${r.years} | ${r.leagueAge["2025"] || ""} | ${r.leagueAge["2026"] || ""} | ${r.leagueAge["2027"] || ""} |`), ``,
+			`Not divisions: Jamboree (an end-of-season event) and the test programs (ZZ TEST, NCLL Test Organization).`, ``);
+	} else if (h.oldNames) {
 		lines.push(`**Old division names and what they are today** (as they appear in older records and team names):`, ``, `| Old name | Division today |`, `|---|---|`,
 			...h.oldNames.value.map((o) => `| ${o.old} | ${o.now} |`), ``);
 	}
