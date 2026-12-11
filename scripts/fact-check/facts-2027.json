@@ -2543,6 +2543,14 @@
    "why": "one word, the league's name for its NCLL-run winter training; Sports Connect programs follow it (Winterball27 - BASEBALL - AAA/Majors Training)",
    "source": "John (Registrar), 2026-12-08",
    "checked": "2026-12-08"
+  },
+  "divisions": {
+   "value": "Divisions: division first, then the sport (AAA Baseball, Majors Softball, not Baseball AAA); Tee Ball and Kindy on their own",
+   "useFor": "every place NCLL writes a division in words: website pages, wiki pages, emails, sheets (Division columns), schedules, role names, Chat spaces",
+   "exceptions": "(1) Team names keep their own format, sport first so they sort and stay unique: \"Baseball AA 03\", \"Baseball AA 03 – Wick\", \"Tee Ball 03\" (decided 2026-12-09, Ops Board Team Names page). (2) Sports Connect's own program and division names stay as Sports Connect has them (\"2027 Regular Season BASEBALL\", \"Major - Little League Baseball\"); see the wiki's NCLL Naming Conventions. (3) Little League's official names in rules and citations stay as Little League writes them (\"Junior League Baseball\", \"Intermediate (50/70) Baseball\").",
+   "why": "the way people say it, and the same order as the role names and addresses set on 2026-11-19 (Majors Baseball Coordinator, majors.baseball@). Used everywhere NCLL writes a division: pages, wiki, emails, sheets, schedules. Exceptions: team names (Baseball AA 03), Sports Connect's own names, and Little League's official names in rules; full list on the wiki's NCLL Naming Conventions",
+   "source": "John (Registrar), 2026-11-19 (role names, Ops Board Role Names page) and 2026-12-10 (made the league-wide standard)",
+   "checked": "2026-12-10"
   }
  },
  "staleOrBanned": [
@@ -2574,6 +2582,61 @@
   {
    "text": "Summer Ball",
    "why": "the program is Summerball (one word); a specific year is Summerball27 (John 2026-12-03)"
+  },
+  {
+   "text": "Baseball AA",
+   "why": "divisions are written division first: AA Baseball (or AAA Baseball) (names.divisions, John 2026-11-19/2026-12-10); team names like \"Baseball AA 03\" are the exception",
+   "unlessNear": "\\b(Baseball|Softball) (A{1,3}|Majors|Juniors|Seniors|Intermediate) \\d{2}\\b|Team \\(auto\\)|Sports Connect name|team name"
+  },
+  {
+   "text": "Baseball Majors",
+   "why": "divisions are written division first: Majors Baseball (names.divisions, John 2026-11-19/2026-12-10); team names like \"Baseball AA 03\" are the exception",
+   "unlessNear": "\\b(Baseball|Softball) (A{1,3}|Majors|Juniors|Seniors|Intermediate) \\d{2}\\b|Team \\(auto\\)|Sports Connect name|team name"
+  },
+  {
+   "text": "Baseball Juniors",
+   "why": "divisions are written division first: Juniors Baseball (names.divisions, John 2026-11-19/2026-12-10); team names like \"Baseball AA 03\" are the exception",
+   "unlessNear": "\\b(Baseball|Softball) (A{1,3}|Majors|Juniors|Seniors|Intermediate) \\d{2}\\b|Team \\(auto\\)|Sports Connect name|team name"
+  },
+  {
+   "text": "Baseball Seniors",
+   "why": "divisions are written division first: Seniors Baseball (names.divisions, John 2026-11-19/2026-12-10); team names like \"Baseball AA 03\" are the exception",
+   "unlessNear": "\\b(Baseball|Softball) (A{1,3}|Majors|Juniors|Seniors|Intermediate) \\d{2}\\b|Team \\(auto\\)|Sports Connect name|team name"
+  },
+  {
+   "text": "Baseball Intermediate",
+   "why": "divisions are written division first: Intermediate Baseball (names.divisions, John 2026-11-19/2026-12-10); team names like \"Baseball AA 03\" are the exception",
+   "unlessNear": "\\b(Baseball|Softball) (A{1,3}|Majors|Juniors|Seniors|Intermediate) \\d{2}\\b|Team \\(auto\\)|Sports Connect name|team name"
+  },
+  {
+   "text": "Baseball Tee Ball",
+   "why": "divisions are written division first: Tee Ball (names.divisions, John 2026-11-19/2026-12-10); team names like \"Baseball AA 03\" are the exception",
+   "unlessNear": "\\b(Baseball|Softball) (A{1,3}|Majors|Juniors|Seniors|Intermediate) \\d{2}\\b|Team \\(auto\\)|Sports Connect name|team name"
+  },
+  {
+   "text": "Baseball Kindy",
+   "why": "divisions are written division first: Kindy (names.divisions, John 2026-11-19/2026-12-10); team names like \"Baseball AA 03\" are the exception",
+   "unlessNear": "\\b(Baseball|Softball) (A{1,3}|Majors|Juniors|Seniors|Intermediate) \\d{2}\\b|Team \\(auto\\)|Sports Connect name|team name"
+  },
+  {
+   "text": "Softball AA",
+   "why": "divisions are written division first: AA Softball (or AAA Softball) (names.divisions, John 2026-11-19/2026-12-10); team names like \"Baseball AA 03\" are the exception",
+   "unlessNear": "\\b(Baseball|Softball) (A{1,3}|Majors|Juniors|Seniors|Intermediate) \\d{2}\\b|Team \\(auto\\)|Sports Connect name|team name"
+  },
+  {
+   "text": "Softball Majors",
+   "why": "divisions are written division first: Majors Softball (names.divisions, John 2026-11-19/2026-12-10); team names like \"Baseball AA 03\" are the exception",
+   "unlessNear": "\\b(Baseball|Softball) (A{1,3}|Majors|Juniors|Seniors|Intermediate) \\d{2}\\b|Team \\(auto\\)|Sports Connect name|team name"
+  },
+  {
+   "text": "Softball Juniors",
+   "why": "divisions are written division first: Juniors Softball (names.divisions, John 2026-11-19/2026-12-10); team names like \"Baseball AA 03\" are the exception",
+   "unlessNear": "\\b(Baseball|Softball) (A{1,3}|Majors|Juniors|Seniors|Intermediate) \\d{2}\\b|Team \\(auto\\)|Sports Connect name|team name"
+  },
+  {
+   "text": "Softball Seniors",
+   "why": "divisions are written division first: Seniors Softball (names.divisions, John 2026-11-19/2026-12-10); team names like \"Baseball AA 03\" are the exception",
+   "unlessNear": "\\b(Baseball|Softball) (A{1,3}|Majors|Juniors|Seniors|Intermediate) \\d{2}\\b|Team \\(auto\\)|Sports Connect name|team name"
   }
  ],
  "skipDivisionTablesIn": {
