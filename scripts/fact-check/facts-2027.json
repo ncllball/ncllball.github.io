@@ -2816,5 +2816,919 @@
    "checked": "2026-11-11",
    "note": "Matches the page after rounding. The page's All-Stars 12.12% combines three sheet rows (All-Stars Unis $25,150, All-Stars Coach/Player Dev $4,145, All-Stars Fees $2,473 = $31,768), as the Treasurer suggested. Coach and Player Development is the regular-season row only ($21,727); Summerball is Summerball uniforms ($3,944)."
   }
+ },
+ "divisionHistory": {
+  "_about": "What NCLL's divisions were called and coded in past seasons, for comparing years (Data & Analytics). Built 2026-12-11 from the yearly Little League Data Center registration exports (Drive: NCLL Registration Data) and the league history database (team and sponsor history, 2014 on). Old division names confirmed by John 2026-12-11. Rows marked 'age only' are estimates. Counts are players per code that year; no names.",
+  "oldNames": {
+   "value": [
+    {
+     "old": "78ers / A (78ers)",
+     "now": "A Baseball",
+     "status": "confirmed",
+     "seen": "history database, 70 teams"
+    },
+    {
+     "old": "89ers / AA (89ers)",
+     "now": "AA Baseball",
+     "status": "confirmed",
+     "seen": "history database, 52 teams; '89ERS-…' team names in the 2010, 2015 and 2016 exports"
+    },
+    {
+     "old": "Minors / AAA (Minors)",
+     "now": "AAA Baseball",
+     "status": "confirmed",
+     "seen": "history database, 61 teams"
+    },
+    {
+     "old": "Kinder CP",
+     "now": "Kindy",
+     "status": "confirmed",
+     "seen": "history database, 23 teams; Sports Connect 2025 'Kindergarten Coach Pitch'"
+    },
+    {
+     "old": "Jr.s",
+     "now": "Juniors Baseball",
+     "status": "confirmed",
+     "seen": "history database, 1 team"
+    }
+   ],
+   "source": "John (Registrar), 2026-12-11; seen in the Ops Board history database (hist_team.division, names kept as written)",
+   "checked": "2026-12-11"
+  },
+  "codes": {
+   "how": "The Little League Data Center 'Division' code is Little League's level, and NCLL's use of it changed by year: e.g. code 10 = A Baseball in 2025 but Kindy in 2026. Before 2019, A, AA and AAA (78ers, 89ers, Minors) share one 'Minor League' code (12, or 11 in 2015-2016 together with Tee Ball). 2007, 2018, 2022 and 2023 exports have no codes. Codes 10-19 are baseball, 20-39 softball, 91 = AAA Baseball and 92 = AAA Softball (2025-2026). 'sure' says how each row was decided: team code (e.g. BB26KCP), team name, age only (estimate), or too few to tell.",
+   "byYear": [
+    {
+     "year": 2007,
+     "code": "(blank)",
+     "players": 350,
+     "division": "(no division codes in this export)",
+     "sure": "n/a"
+    },
+    {
+     "year": 2008,
+     "code": "11",
+     "players": 116,
+     "division": "Tee Ball",
+     "sure": "age only"
+    },
+    {
+     "year": 2008,
+     "code": "12",
+     "players": 245,
+     "division": "Minors: A + AA + AAA Baseball (combined)",
+     "sure": "age only"
+    },
+    {
+     "year": 2008,
+     "code": "13",
+     "players": 72,
+     "division": "Majors Baseball",
+     "sure": "age only"
+    },
+    {
+     "year": 2008,
+     "code": "15",
+     "players": 31,
+     "division": "Seniors Baseball",
+     "sure": "age only"
+    },
+    {
+     "year": 2008,
+     "code": "17",
+     "players": 29,
+     "division": "Juniors (incl. Intermediate) Baseball",
+     "sure": "age only"
+    },
+    {
+     "year": 2009,
+     "code": "11",
+     "players": 170,
+     "division": "Tee Ball",
+     "sure": "age only"
+    },
+    {
+     "year": 2009,
+     "code": "12",
+     "players": 270,
+     "division": "Minors: A + AA + AAA Baseball (combined)",
+     "sure": "age only"
+    },
+    {
+     "year": 2009,
+     "code": "13",
+     "players": 60,
+     "division": "Majors Baseball",
+     "sure": "age only"
+    },
+    {
+     "year": 2009,
+     "code": "15",
+     "players": 12,
+     "division": "Seniors Baseball",
+     "sure": "age only"
+    },
+    {
+     "year": 2009,
+     "code": "16",
+     "players": 2,
+     "division": "Big League (17–18)",
+     "sure": "too few to tell"
+    },
+    {
+     "year": 2009,
+     "code": "17",
+     "players": 24,
+     "division": "Juniors (incl. Intermediate) Baseball",
+     "sure": "age only"
+    },
+    {
+     "year": 2009,
+     "code": "22",
+     "players": 13,
+     "division": "A–AAA Softball (combined)",
+     "sure": "age only"
+    },
+    {
+     "year": 2009,
+     "code": "27",
+     "players": 7,
+     "division": "Juniors Softball",
+     "sure": "age only"
+    },
+    {
+     "year": 2010,
+     "code": "(blank)",
+     "players": 2,
+     "division": "(no division codes in this export)",
+     "sure": "n/a"
+    },
+    {
+     "year": 2010,
+     "code": "11",
+     "players": 170,
+     "division": "Tee Ball",
+     "sure": "age only"
+    },
+    {
+     "year": 2010,
+     "code": "12",
+     "players": 322,
+     "division": "Minors: A + AA + AAA Baseball (combined)",
+     "sure": "age only"
+    },
+    {
+     "year": 2010,
+     "code": "13",
+     "players": 55,
+     "division": "Majors Baseball",
+     "sure": "age only"
+    },
+    {
+     "year": 2010,
+     "code": "15",
+     "players": 15,
+     "division": "Seniors Baseball",
+     "sure": "age only"
+    },
+    {
+     "year": 2010,
+     "code": "17",
+     "players": 31,
+     "division": "Juniors (incl. Intermediate) Baseball",
+     "sure": "age only"
+    },
+    {
+     "year": 2010,
+     "code": "23",
+     "players": 10,
+     "division": "Majors Softball",
+     "sure": "age only"
+    },
+    {
+     "year": 2010,
+     "code": "27",
+     "players": 3,
+     "division": "Juniors Softball",
+     "sure": "too few to tell"
+    },
+    {
+     "year": 2010,
+     "code": "32",
+     "players": 13,
+     "division": "AA Softball",
+     "sure": "age only"
+    },
+    {
+     "year": 2014,
+     "code": "11",
+     "players": 118,
+     "division": "Tee Ball",
+     "sure": "age only"
+    },
+    {
+     "year": 2014,
+     "code": "12",
+     "players": 258,
+     "division": "Minors: A + AA + AAA Baseball (combined)",
+     "sure": "age only"
+    },
+    {
+     "year": 2014,
+     "code": "13",
+     "players": 46,
+     "division": "Majors Baseball",
+     "sure": "age only"
+    },
+    {
+     "year": 2014,
+     "code": "15",
+     "players": 14,
+     "division": "Seniors Baseball",
+     "sure": "age only"
+    },
+    {
+     "year": 2014,
+     "code": "17",
+     "players": 34,
+     "division": "Juniors (incl. Intermediate) Baseball",
+     "sure": "age only"
+    },
+    {
+     "year": 2014,
+     "code": "22",
+     "players": 83,
+     "division": "A–AAA Softball (combined)",
+     "sure": "age only"
+    },
+    {
+     "year": 2014,
+     "code": "23",
+     "players": 3,
+     "division": "AAA Softball",
+     "sure": "too few to tell"
+    },
+    {
+     "year": 2014,
+     "code": "27",
+     "players": 4,
+     "division": "Juniors Softball",
+     "sure": "age only"
+    },
+    {
+     "year": 2015,
+     "code": "11",
+     "players": 288,
+     "division": "Tee Ball + A + AA Baseball (combined)",
+     "sure": "age only"
+    },
+    {
+     "year": 2015,
+     "code": "12",
+     "players": 63,
+     "division": "AAA + Majors Baseball (combined)",
+     "sure": "age only"
+    },
+    {
+     "year": 2015,
+     "code": "13",
+     "players": 52,
+     "division": "Majors Baseball",
+     "sure": "age only"
+    },
+    {
+     "year": 2015,
+     "code": "21",
+     "players": 32,
+     "division": "AA Softball",
+     "sure": "age only"
+    },
+    {
+     "year": 2015,
+     "code": "22",
+     "players": 48,
+     "division": "AAA Softball",
+     "sure": "age only"
+    },
+    {
+     "year": 2015,
+     "code": "23",
+     "players": 13,
+     "division": "Majors Softball",
+     "sure": "age only"
+    },
+    {
+     "year": 2015,
+     "code": "27",
+     "players": 6,
+     "division": "Juniors Softball",
+     "sure": "age only"
+    },
+    {
+     "year": 2016,
+     "code": "11",
+     "players": 312,
+     "division": "Tee Ball + A + AA Baseball (combined)",
+     "sure": "age only"
+    },
+    {
+     "year": 2016,
+     "code": "12",
+     "players": 77,
+     "division": "AAA Baseball",
+     "sure": "age only"
+    },
+    {
+     "year": 2016,
+     "code": "13",
+     "players": 52,
+     "division": "Majors Baseball",
+     "sure": "age only"
+    },
+    {
+     "year": 2016,
+     "code": "14",
+     "players": 1,
+     "division": "Juniors (incl. Intermediate) Baseball",
+     "sure": "too few to tell"
+    },
+    {
+     "year": 2016,
+     "code": "15",
+     "players": 18,
+     "division": "Seniors Baseball",
+     "sure": "age only"
+    },
+    {
+     "year": 2016,
+     "code": "17",
+     "players": 20,
+     "division": "Juniors (incl. Intermediate) Baseball",
+     "sure": "age only"
+    },
+    {
+     "year": 2016,
+     "code": "21",
+     "players": 33,
+     "division": "AA Softball",
+     "sure": "age only"
+    },
+    {
+     "year": 2016,
+     "code": "22",
+     "players": 20,
+     "division": "AAA Softball",
+     "sure": "age only"
+    },
+    {
+     "year": 2016,
+     "code": "23",
+     "players": 25,
+     "division": "Majors Softball",
+     "sure": "age only"
+    },
+    {
+     "year": 2016,
+     "code": "27",
+     "players": 4,
+     "division": "Juniors Softball",
+     "sure": "age only"
+    },
+    {
+     "year": 2018,
+     "code": "(blank)",
+     "players": 619,
+     "division": "(no division codes in this export)",
+     "sure": "n/a"
+    },
+    {
+     "year": 2019,
+     "code": "(blank)",
+     "players": 17,
+     "division": "(no division codes in this export)",
+     "sure": "n/a"
+    },
+    {
+     "year": 2019,
+     "code": "10",
+     "players": 131,
+     "division": "A Baseball",
+     "sure": "age only"
+    },
+    {
+     "year": 2019,
+     "code": "11",
+     "players": 148,
+     "division": "Tee Ball",
+     "sure": "age only"
+    },
+    {
+     "year": 2019,
+     "code": "12",
+     "players": 78,
+     "division": "AA Baseball",
+     "sure": "age only"
+    },
+    {
+     "year": 2019,
+     "code": "13",
+     "players": 120,
+     "division": "AAA + Majors Baseball (combined)",
+     "sure": "age only"
+    },
+    {
+     "year": 2019,
+     "code": "15",
+     "players": 12,
+     "division": "Seniors Baseball",
+     "sure": "age only"
+    },
+    {
+     "year": 2019,
+     "code": "17",
+     "players": 47,
+     "division": "Juniors (incl. Intermediate) Baseball",
+     "sure": "age only"
+    },
+    {
+     "year": 2019,
+     "code": "20",
+     "players": 36,
+     "division": "AA Softball",
+     "sure": "age only"
+    },
+    {
+     "year": 2019,
+     "code": "22",
+     "players": 21,
+     "division": "AA Softball",
+     "sure": "age only"
+    },
+    {
+     "year": 2019,
+     "code": "23",
+     "players": 25,
+     "division": "Majors Softball",
+     "sure": "age only"
+    },
+    {
+     "year": 2019,
+     "code": "27",
+     "players": 1,
+     "division": "Juniors Softball",
+     "sure": "too few to tell"
+    },
+    {
+     "year": 2020,
+     "code": "(blank)",
+     "players": 628,
+     "division": "(no division codes in this export)",
+     "sure": "n/a"
+    },
+    {
+     "year": 2020,
+     "code": "10",
+     "players": 7,
+     "division": "A Baseball",
+     "sure": "age only"
+    },
+    {
+     "year": 2020,
+     "code": "11",
+     "players": 12,
+     "division": "Tee Ball",
+     "sure": "age only"
+    },
+    {
+     "year": 2020,
+     "code": "12",
+     "players": 10,
+     "division": "AA Baseball",
+     "sure": "age only"
+    },
+    {
+     "year": 2020,
+     "code": "13",
+     "players": 9,
+     "division": "AAA + Majors Baseball (combined)",
+     "sure": "age only"
+    },
+    {
+     "year": 2020,
+     "code": "15",
+     "players": 1,
+     "division": "Seniors Baseball",
+     "sure": "too few to tell"
+    },
+    {
+     "year": 2020,
+     "code": "20",
+     "players": 3,
+     "division": "AA Softball",
+     "sure": "too few to tell"
+    },
+    {
+     "year": 2020,
+     "code": "22",
+     "players": 1,
+     "division": "AA Softball",
+     "sure": "too few to tell"
+    },
+    {
+     "year": 2020,
+     "code": "23",
+     "players": 3,
+     "division": "Majors Softball",
+     "sure": "too few to tell"
+    },
+    {
+     "year": 2020,
+     "code": "27",
+     "players": 1,
+     "division": "Juniors Softball",
+     "sure": "too few to tell"
+    },
+    {
+     "year": 2021,
+     "code": "(blank)",
+     "players": 119,
+     "division": "(no division codes in this export)",
+     "sure": "n/a"
+    },
+    {
+     "year": 2021,
+     "code": "10",
+     "players": 111,
+     "division": "A Baseball",
+     "sure": "age only"
+    },
+    {
+     "year": 2021,
+     "code": "11",
+     "players": 122,
+     "division": "Tee Ball",
+     "sure": "age only"
+    },
+    {
+     "year": 2021,
+     "code": "12",
+     "players": 95,
+     "division": "AA Baseball",
+     "sure": "age only"
+    },
+    {
+     "year": 2021,
+     "code": "13",
+     "players": 105,
+     "division": "AAA + Majors Baseball (combined)",
+     "sure": "age only"
+    },
+    {
+     "year": 2021,
+     "code": "15",
+     "players": 23,
+     "division": "Seniors Baseball",
+     "sure": "age only"
+    },
+    {
+     "year": 2021,
+     "code": "17",
+     "players": 40,
+     "division": "Juniors (incl. Intermediate) Baseball",
+     "sure": "age only"
+    },
+    {
+     "year": 2021,
+     "code": "18",
+     "players": 3,
+     "division": "A Baseball",
+     "sure": "too few to tell"
+    },
+    {
+     "year": 2021,
+     "code": "19",
+     "players": 1,
+     "division": "Big League (17–18)",
+     "sure": "too few to tell"
+    },
+    {
+     "year": 2021,
+     "code": "20",
+     "players": 51,
+     "division": "A + AA Softball (combined)",
+     "sure": "team name"
+    },
+    {
+     "year": 2021,
+     "code": "22",
+     "players": 46,
+     "division": "AAA + Majors Softball (combined)",
+     "sure": "team name"
+    },
+    {
+     "year": 2021,
+     "code": "23",
+     "players": 29,
+     "division": "Majors Softball",
+     "sure": "age only"
+    },
+    {
+     "year": 2021,
+     "code": "27",
+     "players": 2,
+     "division": "Juniors Softball",
+     "sure": "too few to tell"
+    },
+    {
+     "year": 2022,
+     "code": "(blank)",
+     "players": 623,
+     "division": "(no division codes in this export)",
+     "sure": "n/a"
+    },
+    {
+     "year": 2023,
+     "code": "(blank)",
+     "players": 743,
+     "division": "(no division codes in this export)",
+     "sure": "n/a"
+    },
+    {
+     "year": 2024,
+     "code": "10",
+     "players": 269,
+     "division": "A + AA Baseball (combined)",
+     "sure": "age only"
+    },
+    {
+     "year": 2024,
+     "code": "11",
+     "players": 109,
+     "division": "Tee Ball",
+     "sure": "team code"
+    },
+    {
+     "year": 2024,
+     "code": "12",
+     "players": 90,
+     "division": "AAA Baseball",
+     "sure": "age only"
+    },
+    {
+     "year": 2024,
+     "code": "13",
+     "players": 59,
+     "division": "Majors Baseball",
+     "sure": "age only"
+    },
+    {
+     "year": 2024,
+     "code": "15",
+     "players": 6,
+     "division": "Seniors Baseball",
+     "sure": "age only"
+    },
+    {
+     "year": 2024,
+     "code": "17",
+     "players": 23,
+     "division": "Juniors (incl. Intermediate) Baseball",
+     "sure": "age only"
+    },
+    {
+     "year": 2024,
+     "code": "19",
+     "players": 1,
+     "division": "Big League (17–18)",
+     "sure": "too few to tell"
+    },
+    {
+     "year": 2024,
+     "code": "20",
+     "players": 82,
+     "division": "A–AAA Softball (combined)",
+     "sure": "age only"
+    },
+    {
+     "year": 2024,
+     "code": "22",
+     "players": 43,
+     "division": "AAA Softball",
+     "sure": "age only"
+    },
+    {
+     "year": 2024,
+     "code": "23",
+     "players": 36,
+     "division": "Majors Softball",
+     "sure": "age only"
+    },
+    {
+     "year": 2024,
+     "code": "25",
+     "players": 2,
+     "division": "Seniors Softball",
+     "sure": "too few to tell"
+    },
+    {
+     "year": 2024,
+     "code": "27",
+     "players": 19,
+     "division": "Juniors Softball",
+     "sure": "age only"
+    },
+    {
+     "year": 2025,
+     "code": "10",
+     "players": 96,
+     "division": "A Baseball",
+     "sure": "age only"
+    },
+    {
+     "year": 2025,
+     "code": "11",
+     "players": 56,
+     "division": "Tee Ball",
+     "sure": "age only"
+    },
+    {
+     "year": 2025,
+     "code": "12",
+     "players": 99,
+     "division": "AA Baseball",
+     "sure": "age only"
+    },
+    {
+     "year": 2025,
+     "code": "13",
+     "players": 90,
+     "division": "AAA Baseball",
+     "sure": "age only"
+    },
+    {
+     "year": 2025,
+     "code": "14",
+     "players": 60,
+     "division": "Majors Baseball",
+     "sure": "age only"
+    },
+    {
+     "year": 2025,
+     "code": "15",
+     "players": 9,
+     "division": "Seniors Baseball",
+     "sure": "age only"
+    },
+    {
+     "year": 2025,
+     "code": "17",
+     "players": 19,
+     "division": "Juniors (incl. Intermediate) Baseball",
+     "sure": "age only"
+    },
+    {
+     "year": 2025,
+     "code": "20",
+     "players": 25,
+     "division": "A Softball",
+     "sure": "age only"
+    },
+    {
+     "year": 2025,
+     "code": "23",
+     "players": 36,
+     "division": "AAA Softball",
+     "sure": "age only"
+    },
+    {
+     "year": 2025,
+     "code": "30",
+     "players": 61,
+     "division": "AA Softball",
+     "sure": "age only"
+    },
+    {
+     "year": 2025,
+     "code": "33",
+     "players": 27,
+     "division": "Majors Softball",
+     "sure": "age only"
+    },
+    {
+     "year": 2025,
+     "code": "35",
+     "players": 19,
+     "division": "Juniors Softball",
+     "sure": "age only"
+    },
+    {
+     "year": 2025,
+     "code": "91",
+     "players": 95,
+     "division": "AAA Baseball",
+     "sure": "code (91 = AAA Baseball in 2026)"
+    },
+    {
+     "year": 2026,
+     "code": "10",
+     "players": 83,
+     "division": "Kindy",
+     "sure": "team code"
+    },
+    {
+     "year": 2026,
+     "code": "11",
+     "players": 81,
+     "division": "Tee Ball",
+     "sure": "team code"
+    },
+    {
+     "year": 2026,
+     "code": "12",
+     "players": 103,
+     "division": "A Baseball",
+     "sure": "team code"
+    },
+    {
+     "year": 2026,
+     "code": "13",
+     "players": 107,
+     "division": "AA Baseball",
+     "sure": "team code"
+    },
+    {
+     "year": 2026,
+     "code": "14",
+     "players": 70,
+     "division": "Majors Baseball",
+     "sure": "team code"
+    },
+    {
+     "year": 2026,
+     "code": "15",
+     "players": 9,
+     "division": "Seniors Baseball",
+     "sure": "age only"
+    },
+    {
+     "year": 2026,
+     "code": "17",
+     "players": 24,
+     "division": "Juniors Baseball",
+     "sure": "team code"
+    },
+    {
+     "year": 2026,
+     "code": "20",
+     "players": 46,
+     "division": "A Softball",
+     "sure": "team code"
+    },
+    {
+     "year": 2026,
+     "code": "22",
+     "players": 41,
+     "division": "AA Softball",
+     "sure": "team code"
+    },
+    {
+     "year": 2026,
+     "code": "23",
+     "players": 29,
+     "division": "Majors Softball",
+     "sure": "team code"
+    },
+    {
+     "year": 2026,
+     "code": "25",
+     "players": 17,
+     "division": "Juniors Softball",
+     "sure": "team code"
+    },
+    {
+     "year": 2026,
+     "code": "27",
+     "players": 1,
+     "division": "Juniors Softball",
+     "sure": "too few to tell"
+    },
+    {
+     "year": 2026,
+     "code": "91",
+     "players": 97,
+     "division": "AAA Baseball",
+     "sure": "team code"
+    },
+    {
+     "year": 2026,
+     "code": "92",
+     "players": 39,
+     "division": "AAA Softball",
+     "sure": "team code"
+    }
+   ],
+   "source": "Yearly 'NCLL Registration Data' sheets (Little League Data Center exports, 2007-2026); ages by the baseball league-age rule (age on Aug 31); scripts in Ops Board data/history/loader/divmap_scan.py + divmap_build.py; copy for David: Drive sheet 'Division codes by year (2007–2026) — DRAFT, to confirm'",
+   "checked": "2026-12-11"
+  }
  }
 }
