@@ -130,15 +130,16 @@ const out = [
 
 // Division history (facts.divisionHistory): old names, then players per division per season as one table per sport
 // (years down, divisions across). "*" = counted partly by league age (approximate). The per-year code table stays in the file.
+const SHOW_COUNTS = false;
 function divisionHistory() {
 	const h = facts.divisionHistory;
 	if (!h) return [];
 	const lines = [``, `## Division history`, ``];
 	if (h.oldNames) {
-		lines.push(`**Old division names** (as they appear in older records and team names):`, ``, `| Old name | Division today |`, `|---|---|`,
+		lines.push(`**Old division names and what they are today** (as they appear in older records and team names):`, ``, `| Old name | Division today |`, `|---|---|`,
 			...h.oldNames.value.map((o) => `| ${o.old} | ${o.now} |`), ``);
 	}
-	if (h.playersByYear) {
+	if (h.playersByYear && SHOW_COUNTS) {   // off: the wiki shows the mapping only (John 12/11); counts stay in the file
 		const order = ["Tee Ball", "Kindy", "A", "AA", "AAA", "Majors", "Intermediate", "Juniors", "Seniors"];
 		for (const sport of ["Baseball", "Softball"]) {
 			const rows = h.playersByYear.rows.filter((r) => r.sport === sport);
