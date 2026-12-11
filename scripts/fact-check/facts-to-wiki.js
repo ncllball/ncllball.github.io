@@ -128,40 +128,9 @@ const out = [
 	...divisionHistory(),
 ].join("\n");
 
-// Division history (facts.divisionHistory): old names, then players per division per season as one table per sport
-// (years down, divisions across). "*" = counted partly by league age (approximate). The per-year code table stays in the file.
+// Division history moved to the wiki's League Reference › Divisions Over the Years (John 12/11/2026); the facts page links to it
 function divisionHistory() {
-	const SHOW_COUNTS = false;   // the wiki shows the mapping only (John 12/11); counts stay in the file
-	const h = facts.divisionHistory;
-	if (!h) return [];
-	const lines = [``, `## Division history`, ``];
-	if (h.labels) {
-		lines.push(`**How each division has been written, and what it is today.** From the registration records (Little League sheets 2007–2026, Sports Connect 2025–2027). League ages are as written in that year's Sports Connect division name; earlier years don't record them, and age ranges can change from year to year.`, ``,
-			`| Today | Written as | Years | League age 2025 | 2026 | 2027 |`, `|---|---|---|---|---|---|`,
-			...h.labels.value.map((r) => `| **${r.today}** | ${r.writtenAs} | ${r.years} | ${r.leagueAge["2025"] || ""} | ${r.leagueAge["2026"] || ""} | ${r.leagueAge["2027"] || ""} |`), ``,
-			`Not divisions: Jamboree (an end-of-season event) and the test programs (ZZ TEST, NCLL Test Organization).`, ``);
-	} else if (h.oldNames) {
-		lines.push(`**Old division names and what they are today** (as they appear in older records and team names):`, ``, `| Old name | Division today |`, `|---|---|`,
-			...h.oldNames.value.map((o) => `| ${o.old} | ${o.now} |`), ``);
-	}
-	if (h.playersByYear && SHOW_COUNTS) {   // off: the wiki shows the mapping only (John 12/11); counts stay in the file
-		const order = ["Tee Ball", "Kindy", "A", "AA", "AAA", "Majors", "Intermediate", "Juniors", "Seniors"];
-		for (const sport of ["Baseball", "Softball"]) {
-			const rows = h.playersByYear.rows.filter((r) => r.sport === sport);
-			const divs = order.filter((d) => rows.some((r) => r.division === d));
-			const years = [...new Set(rows.map((r) => r.year))].sort();
-			lines.push(`**${sport} players by division**`, ``, `| Season | ${divs.join(" | ")} | Total |`, `|---|${divs.map(() => "---:").join("|")}|---:|`);
-			for (const y of years) {
-				const cells = divs.map((d) => { const r = rows.find((x) => x.year === y && x.division === d); return r ? `${r.players}${r.counted.startsWith("estimate") ? "*" : ""}` : ""; });
-				const total = rows.filter((r) => r.year === y).reduce((s, r) => s + r.players, 0);
-				lines.push(`| ${y} | ${cells.join(" | ")} | ${total} |`);
-			}
-			lines.push(``);
-		}
-		lines.push(`\\* Placed partly by league age, so approximate (age alone puts about 3 in 4 players in the right division). 2025 and 2026 come straight from Sports Connect. No records for 2011–2013 or 2017. 2021 softball ran combined teams (league ages 7–9 and 10–12), shown under A and AAA.`, ``);
-	}
-	if (h.codes) lines.push(`**Old division codes.** The yearly Little League registration exports record each player's division as a number, and its meaning changed from year to year (before 2019, A, AA and AAA shared one code). What each code meant each year is in the facts file, \`divisionHistory.codes\`.`);
-	return lines;
+	return [``, `**Old division names**, and how each division has been written in the registration records over the years: [Divisions Over the Years](/doc/divisions-over-the-years-F6Y3FYdVBg) (League Reference).`];
 }
 
 const file = arg("--out");
