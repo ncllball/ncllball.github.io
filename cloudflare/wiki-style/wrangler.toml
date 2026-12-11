@@ -1,0 +1,9 @@
+name = "ncll-wiki-style"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+account_id = "9cb813afb1318dd5e5bce5367909f355"
+workers_dev = false
+
+routes = [
+  { pattern = "wiki.ncllball.com/*", zone_name = "ncllball.com" }
+]
