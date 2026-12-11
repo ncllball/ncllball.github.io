@@ -3731,7 +3731,7 @@
    "checked": "2026-12-11"
   },
   "playersByYear": {
-   "how": "Players per NCLL division per season, 2007-2026. Each player is placed by the best evidence available: the team's division (from team names and team ages; matches the history database team-for-team in 2015, 2016 and 2024), else that year's division code when it means one division, else league age. Age alone puts 76% of players in the right division (tested on 2015, 2016 and 2024), so rows counted partly by age are approximate. 2025-2026 come from the Sports Connect pull and are exact. 2021 softball ran combined teams (league age 7-9 and 10-12), counted under A and AAA.",
+   "how": "Players per NCLL division per season, 2007-2026. Each player is placed by the best evidence available: the team's division (from team names and team ages; matches the history database team-for-team in 2015, 2016 and 2024), else that year's division code when it means one division, else league age (for softball codes, the code gives the sport and age gives the division, since gender is unreliable in 2019-2021). Age alone puts 76% of players in the right division (tested on 2015, 2016 and 2024), so rows counted partly by age are approximate. 2025-2026 come from the Sports Connect pull and are exact. 2021 softball ran combined teams (league age 7-9 and 10-12), counted under A and AAA.",
    "rows": [
     {
      "year": 2007,
@@ -3954,8 +3954,8 @@
      "year": 2010,
      "sport": "Baseball",
      "division": "Juniors",
-     "players": 34,
-     "counted": "estimate: 9% placed by age"
+     "players": 31,
+     "counted": "exact (team or code)"
     },
     {
      "year": 2010,
@@ -3979,10 +3979,17 @@
      "counted": "exact (team or code)"
     },
     {
+     "year": 2010,
+     "sport": "Softball",
+     "division": "Juniors",
+     "players": 3,
+     "counted": "estimate: 100% placed by age"
+    },
+    {
      "year": 2014,
      "sport": "Baseball",
      "division": "Tee Ball",
-     "players": 126,
+     "players": 125,
      "counted": "estimate: 6% placed by age"
     },
     {
@@ -3996,7 +4003,7 @@
      "year": 2014,
      "sport": "Baseball",
      "division": "AA",
-     "players": 56,
+     "players": 59,
      "counted": "estimate: 100% placed by age"
     },
     {
@@ -4031,14 +4038,14 @@
      "year": 2014,
      "sport": "Softball",
      "division": "A",
-     "players": 33,
+     "players": 34,
      "counted": "estimate: 100% placed by age"
     },
     {
      "year": 2014,
      "sport": "Softball",
      "division": "AA",
-     "players": 20,
+     "players": 17,
      "counted": "estimate: 100% placed by age"
     },
     {
@@ -4060,7 +4067,7 @@
      "sport": "Softball",
      "division": "Juniors",
      "players": 4,
-     "counted": "exact (team or code)"
+     "counted": "estimate: 100% placed by age"
     },
     {
      "year": 2015,
@@ -4164,8 +4171,8 @@
      "year": 2016,
      "sport": "Baseball",
      "division": "Juniors",
-     "players": 20,
-     "counted": "exact (team or code)"
+     "players": 21,
+     "counted": "estimate: 5% placed by age"
     },
     {
      "year": 2016,
@@ -4206,8 +4213,8 @@
      "year": 2016,
      "sport": "Softball",
      "division": "Juniors",
-     "players": 5,
-     "counted": "estimate: 20% placed by age"
+     "players": 4,
+     "counted": "estimate: 100% placed by age"
     },
     {
      "year": 2018,
@@ -4332,8 +4339,8 @@
      "year": 2019,
      "sport": "Baseball",
      "division": "Juniors",
-     "players": 52,
-     "counted": "estimate: 10% placed by age"
+     "players": 51,
+     "counted": "estimate: 8% placed by age"
     },
     {
      "year": 2019,
@@ -4345,16 +4352,37 @@
     {
      "year": 2019,
      "sport": "Softball",
+     "division": "A",
+     "players": 30,
+     "counted": "estimate: 100% placed by age"
+    },
+    {
+     "year": 2019,
+     "sport": "Softball",
      "division": "AA",
-     "players": 57,
-     "counted": "exact (team or code)"
+     "players": 20,
+     "counted": "estimate: 100% placed by age"
+    },
+    {
+     "year": 2019,
+     "sport": "Softball",
+     "division": "AAA",
+     "players": 17,
+     "counted": "estimate: 100% placed by age"
     },
     {
      "year": 2019,
      "sport": "Softball",
      "division": "Majors",
-     "players": 25,
-     "counted": "exact (team or code)"
+     "players": 15,
+     "counted": "estimate: 100% placed by age"
+    },
+    {
+     "year": 2019,
+     "sport": "Softball",
+     "division": "Juniors",
+     "players": 1,
+     "counted": "estimate: 100% placed by age"
     },
     {
      "year": 2020,
@@ -4367,28 +4395,28 @@
      "year": 2020,
      "sport": "Baseball",
      "division": "A",
-     "players": 145,
+     "players": 143,
      "counted": "estimate: 95% placed by age"
     },
     {
      "year": 2020,
      "sport": "Baseball",
      "division": "AA",
-     "players": 50,
+     "players": 49,
      "counted": "estimate: 80% placed by age"
     },
     {
      "year": 2020,
      "sport": "Baseball",
      "division": "AAA",
-     "players": 92,
+     "players": 91,
      "counted": "estimate: 100% placed by age"
     },
     {
      "year": 2020,
      "sport": "Baseball",
      "division": "Majors",
-     "players": 42,
+     "players": 41,
      "counted": "estimate: 100% placed by age"
     },
     {
@@ -4409,28 +4437,28 @@
      "year": 2020,
      "sport": "Softball",
      "division": "A",
-     "players": 26,
+     "players": 28,
      "counted": "estimate: 100% placed by age"
     },
     {
      "year": 2020,
      "sport": "Softball",
      "division": "AA",
-     "players": 29,
-     "counted": "estimate: 100% placed by age"
-    },
-    {
-     "year": 2020,
-     "sport": "Softball",
-     "division": "AAA",
      "players": 30,
      "counted": "estimate: 100% placed by age"
     },
     {
      "year": 2020,
      "sport": "Softball",
+     "division": "AAA",
+     "players": 31,
+     "counted": "estimate: 100% placed by age"
+    },
+    {
+     "year": 2020,
+     "sport": "Softball",
      "division": "Majors",
-     "players": 12,
+     "players": 13,
      "counted": "estimate: 100% placed by age"
     },
     {
@@ -4486,8 +4514,8 @@
      "year": 2021,
      "sport": "Baseball",
      "division": "Juniors",
-     "players": 64,
-     "counted": "estimate: 27% placed by age"
+     "players": 63,
+     "counted": "estimate: 25% placed by age"
     },
     {
      "year": 2021,
@@ -4514,21 +4542,21 @@
      "year": 2021,
      "sport": "Softball",
      "division": "AAA",
-     "players": 56,
-     "counted": "estimate: 9% placed by age"
+     "players": 58,
+     "counted": "estimate: 12% placed by age"
     },
     {
      "year": 2021,
      "sport": "Softball",
      "division": "Majors",
-     "players": 17,
-     "counted": "estimate: 24% placed by age"
+     "players": 15,
+     "counted": "estimate: 40% placed by age"
     },
     {
      "year": 2021,
      "sport": "Softball",
      "division": "Juniors",
-     "players": 3,
+     "players": 4,
      "counted": "estimate: 100% placed by age"
     },
     {
@@ -4788,7 +4816,7 @@
      "sport": "Softball",
      "division": "Majors",
      "players": 36,
-     "counted": "exact (team or code)"
+     "counted": "estimate: 3% placed by age"
     },
     {
      "year": 2024,

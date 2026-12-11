@@ -125,7 +125,38 @@ const out = [
 	...(facts.fieldSizes ? [`* **Field sizes:** ${v(facts.fieldSizes)}`] : []),
 	`* **Paperwork season:** ${v(facts.notes.paperworkSeason)}`,
 	...(facts.names ? [``, `## Names`, ``, ...Object.values(facts.names).map((n) => `* **${v(n)}**${n.yearForm ? `; for a specific year, ${n.yearForm}` : ""}. ${n.why ? n.why[0].toUpperCase() + n.why.slice(1) + "." : ""}`)] : []),
+	...divisionHistory(),
 ].join("\n");
+
+// Division history (facts.divisionHistory): old names, then players per division per season as one table per sport
+// (years down, divisions across). "*" = counted partly by league age (approximate). The per-year code table stays in the file.
+function divisionHistory() {
+	const h = facts.divisionHistory;
+	if (!h) return [];
+	const lines = [``, `## Division history`, ``];
+	if (h.oldNames) {
+		lines.push(`**Old division names** (as they appear in older records and team names):`, ``, `| Old name | Division today |`, `|---|---|`,
+			...h.oldNames.value.map((o) => `| ${o.old} | ${o.now} |`), ``);
+	}
+	if (h.playersByYear) {
+		const order = ["Tee Ball", "Kindy", "A", "AA", "AAA", "Majors", "Intermediate", "Juniors", "Seniors"];
+		for (const sport of ["Baseball", "Softball"]) {
+			const rows = h.playersByYear.rows.filter((r) => r.sport === sport);
+			const divs = order.filter((d) => rows.some((r) => r.division === d));
+			const years = [...new Set(rows.map((r) => r.year))].sort();
+			lines.push(`**${sport} players by division**`, ``, `| Season | ${divs.join(" | ")} | Total |`, `|---|${divs.map(() => "---:").join("|")}|---:|`);
+			for (const y of years) {
+				const cells = divs.map((d) => { const r = rows.find((x) => x.year === y && x.division === d); return r ? `${r.players}${r.counted.startsWith("estimate") ? "*" : ""}` : ""; });
+				const total = rows.filter((r) => r.year === y).reduce((s, r) => s + r.players, 0);
+				lines.push(`| ${y} | ${cells.join(" | ")} | ${total} |`);
+			}
+			lines.push(``);
+		}
+		lines.push(`\\* Placed partly by league age, so approximate (age alone puts about 3 in 4 players in the right division). 2025 and 2026 come straight from Sports Connect. No records for 2011–2013 or 2017. 2021 softball ran combined teams (league ages 7–9 and 10–12), shown under A and AAA.`, ``);
+	}
+	if (h.codes) lines.push(`**Old division codes.** The yearly Little League registration exports record each player's division as a number, and its meaning changed from year to year (before 2019, A, AA and AAA shared one code). What each code meant each year is in the facts file, \`divisionHistory.codes\`.`);
+	return lines;
+}
 
 const file = arg("--out");
 if (file) { fs.writeFileSync(file, out + "\n"); console.log(`wrote ${file} (facts ${sha})`); } else console.log(out);
