@@ -130,8 +130,8 @@ const out = [
 
 // Division history (facts.divisionHistory): old names, then players per division per season as one table per sport
 // (years down, divisions across). "*" = counted partly by league age (approximate). The per-year code table stays in the file.
-const SHOW_COUNTS = false;
 function divisionHistory() {
+	const SHOW_COUNTS = false;   // the wiki shows the mapping only (John 12/11); counts stay in the file
 	const h = facts.divisionHistory;
 	if (!h) return [];
 	const lines = [``, `## Division history`, ``];
