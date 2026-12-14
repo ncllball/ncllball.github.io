@@ -6975,3 +6975,152 @@ a.askncll-bar-btn .askncll-fab__badge {
 }
 a.askncll-strip .askncll-fab__badge { background: #ffffff; color: var(--color_blue, #00013a) !important; }
 a.askncll-bar-btn .askncll-fab__badge { background: var(--color_red, #cd163f); color: #ffffff !important; }
+
+/* ── Ask NCLL bubble, November look (2026-12-14) ───────────────────────────
+   The round striped ring with the clover, the "AI assistant / Ask NCLL" tag and a greeting that fades out,
+   from the Nov 4 widget. Now one link that opens ask-ncll.pages.dev in a new tab (no checkbox, no frame).
+   Markup: a.askncll-bubble > span.askncll-ring > span > img ; span.askncll-tag > small + text ; then span.askncll-hi */
+a.askncll-bubble,
+a.askncll-bubble:visited {
+    position: fixed;
+    right: 22px;
+    bottom: 22px;
+    z-index: 9990;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none !important;
+    -webkit-tap-highlight-color: transparent;
+}
+a.askncll-bubble .askncll-ring {
+    position: relative;
+    width: 68px;
+    height: 68px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    flex: none;
+    background: linear-gradient(145deg, rgba(255,255,255,.2), rgba(0,0,0,0)), repeating-linear-gradient(135deg, #cd163f 0 2px, #ffffff 2px 4px);
+    border: 1.6px solid rgba(205, 22, 63, .7);
+    box-shadow: 0 5px 14px rgba(205, 22, 63, .26);
+    transition: transform 200ms ease, box-shadow 160ms ease;
+}
+a.askncll-bubble .askncll-ring > span {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: #ffffff;
+    display: grid;
+    place-items: center;
+    border: 2px solid #ffffff;
+    box-shadow: 0 1px 4px rgba(0, 1, 58, .35);
+}
+a.askncll-bubble .askncll-ring img {
+    width: 36px;
+    height: auto;
+    display: block;
+}
+a.askncll-bubble:hover .askncll-ring,
+a.askncll-bubble:focus-visible .askncll-ring {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(205, 22, 63, .32);
+}
+a.askncll-bubble .askncll-ring::after {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    border-radius: 50%;
+    pointer-events: none;
+    animation: askncll-pulse 2.2s ease-out 1.2s 3;
+}
+@keyframes askncll-pulse {
+    0% { box-shadow: 0 0 0 0 rgba(205, 22, 63, .55); }
+    100% { box-shadow: 0 0 0 22px rgba(205, 22, 63, 0); }
+}
+a.askncll-bubble .askncll-tag {
+    order: -1;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    padding: 9px 14px 9px 12px;
+    background: #ffffff;
+    color: var(--color_blue, #00013a) !important;
+    border: 1px solid #dddddd;
+    border-left: 4px solid var(--color_red, #cd163f);
+    border-radius: 6px;
+    box-shadow: 0 4px 12px rgba(0, 1, 58, .14);
+    font: 600 19px/1 "noto-sans-display-semiconden", "Noto Sans Display", "Segoe UI", sans-serif !important;
+    text-align: left !important;
+}
+a.askncll-bubble .askncll-tag small {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--color_red, #cd163f) !important;
+    font: 600 10.5px/1 "noto-sans-display-semiconden", "Noto Sans Display", "Segoe UI", sans-serif !important;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+}
+a.askncll-bubble .askncll-tag svg,
+.askncll-hi svg {
+    width: 10px;
+    height: 10px;
+    fill: currentColor;
+}
+a.askncll-bubble:hover .askncll-tag {
+    border-left-color: var(--color_blue, #00013a);
+}
+.askncll-hi {
+    position: fixed;
+    right: 22px;
+    bottom: 104px;
+    z-index: 9989;
+    max-width: 250px;
+    padding: 11px 14px;
+    border-radius: 6px;
+    background: var(--color_blue, #00013a);
+    color: #ffffff !important;
+    font: 14px/1.45 var(--font_ui, sans-serif) !important;
+    text-align: left !important;
+    box-shadow: 0 8px 20px rgba(0, 1, 58, .3);
+    opacity: 0;
+    pointer-events: none;
+    animation: askncll-hi 420ms cubic-bezier(.2, .9, .3, 1.2) 1.6s forwards, askncll-bye 700ms ease 11s forwards;
+}
+.askncll-hi b {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 2px;
+    font: 600 16px/1.2 "noto-sans-display-semiconden", "Noto Sans Display", "Segoe UI", sans-serif !important;
+    color: #ffffff !important;
+}
+.askncll-hi b svg { width: 13px; height: 13px; fill: #ff8fa8; }
+.askncll-hi::after {
+    content: "";
+    position: absolute;
+    right: 26px;
+    bottom: -7px;
+    width: 14px;
+    height: 14px;
+    background: var(--color_blue, #00013a);
+    transform: rotate(45deg);
+}
+@keyframes askncll-hi { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes askncll-bye { from { opacity: 1; } to { opacity: 0; visibility: hidden; } }
+@media (max-width: 600px) {
+    a.askncll-bubble { right: 14px; bottom: 14px; }
+    a.askncll-bubble .askncll-tag { font-size: 16px !important; padding: 7px 10px 7px 9px; }
+    .askncll-hi { right: 14px; bottom: 92px; max-width: 210px; font-size: 13px !important; animation: askncll-hi 420ms cubic-bezier(.2, .9, .3, 1.2) 1.2s forwards, askncll-bye 600ms ease 6s forwards; }
+}
+@media (prefers-reduced-motion: reduce) {
+    a.askncll-bubble .askncll-ring, a.askncll-bubble .askncll-ring::after { transition: none; animation: none; }
+    .askncll-hi { animation: askncll-bye 1ms linear 8s forwards; opacity: 1; }
+}
+body:has(.intercom-launcher) a.askncll-bubble,
+body:has(.intercom-lightweight-app) a.askncll-bubble { bottom: 90px; }
+body:has(.intercom-launcher) .askncll-hi,
+body:has(.intercom-lightweight-app) .askncll-hi { bottom: 172px; }
+@media print {
+    a.askncll-bubble, .askncll-hi { display: none; }
+}
