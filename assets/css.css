@@ -6828,3 +6828,45 @@ a.askncll-callout .askncll-callout__go {
     font-size: 0.95rem;
     line-height: 1.2;
 }
+
+/* ── Ask NCLL corner button (2026-12-14) ───────────────────────────────────
+   One link, fixed in the bottom-right corner, that opens Ask NCLL (ask-ncll.pages.dev) in a new tab.
+   No script and no frame: the CMS strips scripts and Sports Connect's security policy blocks frames.
+   Markup: <a class="askncll-fab" href="https://ask-ncll.pages.dev/" target="_blank" rel="noopener">… */
+a.askncll-fab,
+a.askncll-fab:visited {
+    position: fixed;
+    right: max(16px, env(safe-area-inset-right));
+    bottom: max(18px, env(safe-area-inset-bottom));
+    z-index: 9990;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 18px 11px 14px;
+    border-radius: 999px;
+    background: var(--color_red, #cd163f);
+    color: #ffffff !important;
+    font-family: var(--font_ui, sans-serif) !important;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.1;
+    text-align: left !important;
+    text-decoration: none !important;
+    box-shadow: 0 4px 14px rgba(0, 1, 58, 0.3);
+}
+a.askncll-fab:hover,
+a.askncll-fab:focus-visible {
+    background: var(--color_blue, #00013a);
+    color: #ffffff !important;
+}
+a.askncll-fab .askncll-fab__badge {
+    padding: 1px 5px;
+    border-radius: 4px;
+    background: #ffffff;
+    color: var(--color_blue, #00013a) !important;
+    font-size: 11px;
+    letter-spacing: 0.04em;
+}
+@media print {
+    a.askncll-fab { display: none; }
+}
