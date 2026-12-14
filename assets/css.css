@@ -6875,3 +6875,103 @@ body:has(.intercom-lightweight-app) a.askncll-fab {
 @media print {
     a.askncll-fab { display: none; }
 }
+
+/* ── Ask NCLL placements under test (2026-12-14, hidden page 2252603) ──────
+   The shared module holds <div class="askncll-place">…</div>. These rules collapse that module's own
+   container (no red bar, no padding), move it to the top of the content area, and place:
+   .askncll-fab--left (bottom-left corner), .askncll-bar-btn (inside the next module's red title bar),
+   .askncll-strip (a strip across the top of the content). Keep only the one John picks. */
+.ContentPane:has(.askncll-place) {
+    display: flex;
+    flex-direction: column;
+}
+.DnnModule:has(.askncll-place) {
+    order: -1;
+    position: relative;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+.DnnModule:has(.askncll-place) .dfContainer,
+.DnnModule:has(.askncll-place) .dfArea {
+    margin: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    min-height: 0 !important;
+}
+.DnnModule:has(.askncll-place) h2.head {
+    display: none !important;
+}
+a.askncll-fab.askncll-fab--left,
+a.askncll-fab.askncll-fab--left:visited {
+    right: auto;
+    left: max(16px, env(safe-area-inset-left));
+}
+a.askncll-bar-btn,
+a.askncll-bar-btn:visited {
+    position: absolute;
+    z-index: 5;
+    right: 18px;
+    /* the next module's red bar is 72px tall; its box gets 15px top padding from 769px up (skin) */
+    top: calc(100% + 36px);
+    transform: translateY(-50%);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 14px 7px 10px;
+    border-radius: 999px;
+    background: #ffffff;
+    color: var(--color_red, #cd163f) !important;
+    font-family: var(--font_ui, sans-serif) !important;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.1;
+    text-decoration: none !important;
+    box-shadow: 0 2px 6px rgba(0, 1, 58, 0.25);
+}
+@media (min-width: 769px) {
+    a.askncll-bar-btn { top: calc(100% + 15px + 36px); }
+}
+a.askncll-bar-btn:hover,
+a.askncll-bar-btn:focus-visible {
+    background: var(--color_blue, #00013a);
+    color: #ffffff !important;
+}
+a.askncll-strip,
+a.askncll-strip:visited {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 12px;
+    padding: 10px 16px;
+    border-radius: 6px;
+    background: var(--color_blue, #00013a);
+    color: #ffffff !important;
+    font-family: var(--font_ui, sans-serif) !important;
+    font-size: 15px;
+    line-height: 1.3;
+    text-align: left !important;
+    text-decoration: none !important;
+}
+a.askncll-strip .askncll-strip__text {
+    flex: 1;
+    color: #ffffff !important;
+}
+a.askncll-strip .askncll-strip__go {
+    flex: none;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: var(--color_red, #cd163f);
+    color: #ffffff !important;
+    font-weight: 700;
+}
+a.askncll-strip .askncll-fab__badge,
+a.askncll-bar-btn .askncll-fab__badge {
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-size: 11px;
+    letter-spacing: 0.04em;
+}
+a.askncll-strip .askncll-fab__badge { background: #ffffff; color: var(--color_blue, #00013a) !important; }
+a.askncll-bar-btn .askncll-fab__badge { background: var(--color_red, #cd163f); color: #ffffff !important; }
