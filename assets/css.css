@@ -6867,6 +6867,11 @@ a.askncll-fab .askncll-fab__badge {
     font-size: 11px;
     letter-spacing: 0.04em;
 }
+/* Signed-in admins get Sports Connect's support chat (Intercom) in the same corner: sit above it. */
+body:has(.intercom-launcher) a.askncll-fab,
+body:has(.intercom-lightweight-app) a.askncll-fab {
+    bottom: 90px;
+}
 @media print {
     a.askncll-fab { display: none; }
 }
