@@ -71,6 +71,10 @@ The site stylesheet is `assets/css.css`. It's served from Cloudflare Pages (proj
 
 `cloudflare/wiki-style/` is a Cloudflare Worker (`ncll-wiki-style`, route `wiki.ncllball.com/*`, admin@ account) that adds a small `<style id="ncll-wiki-style">` to every wiki page: all code blocks wrap, and ```` ```text ```` code blocks (used for email templates, so readers get Outline's Copy button) drop line numbers and use the normal font. It also puts an always-visible arrow on sidebar rows that have sub-pages (Outline shows its own only on hover; John 2026-12-14). Deploy: `cd cloudflare/wiki-style && npx wrangler@4 deploy`. To undo: delete the route/Worker in the Cloudflare dashboard; Outline itself is untouched. Set up 2026-12-10 with John.
 
+## Ask the wiki (wiki.ncllball.com)
+
+`cloudflare/wiki-ask/` is a Cloudflare Worker (`ncll-wiki-ask`, route `wiki.ncllball.com/__ask/*`) that answers questions on the wiki. Test started 2026-12-14, scoped to the Photo Day Coordinator pages (`SCOPE_ROOT` in the worker; widen it there). It reads pages with the asker's own wiki login, so it only sees what they can open, and never reads Role Logins. Answers and the question log (prefix `w:`, no names) come from Ask NCLL's `functions/api/wiki.js` (`C:\NCLL\ask-ncll`), which holds the Claude key; the two share the secret `WIKI_TOKEN` (`C:\NCLL\secrets\wiki-ask-token.txt`). The button script is added by `ncll-wiki-style`; remove that line to turn it off. Deploy: `cd cloudflare/wiki-ask && npx wrangler@4 deploy`.
+
 ## Standard Stylesheet Links
 
 Every page uses one stylesheet link in `<head>` (CloudFront, see above):

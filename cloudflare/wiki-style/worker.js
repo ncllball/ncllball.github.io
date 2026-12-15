@@ -36,7 +36,9 @@ export default {
 		const type = response.headers.get("content-type") || "";
 		if (!type.includes("text/html")) return response;
 		return new HTMLRewriter()
-			.on("head", { element(el) { el.append(`<style id="ncll-wiki-style">${CSS}</style>`, { html: true }); } })
+			// The "Ask the wiki" button (cloudflare/wiki-ask, route /__ask/*). It shows only on pages in its scope
+			// (Photo Day test, 2026-12-14). Remove this script line to turn the button off everywhere.
+			.on("head", { element(el) { el.append(`<style id="ncll-wiki-style">${CSS}</style><script src="/__ask/widget.js" defer></script>`, { html: true }); } })
 			.transform(response);
 	},
 };

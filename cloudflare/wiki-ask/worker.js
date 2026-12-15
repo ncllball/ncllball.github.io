@@ -1,0 +1,164 @@
+// ncll-wiki-ask: "Ask the wiki" on wiki.ncllball.com (self-hosted Outline). Route: wiki.ncllball.com/__ask/*
+// Started 2026-12-14 as a test on the Photo Day Coordinator pages (John: "build the photo day test and i want to
+// capture the question log").
+//
+// How it keeps permissions: every Outline call below is made WITH THE ASKER'S OWN WIKI LOGIN (their cookie is
+// passed through), so Outline only returns pages that person can already open. There is no shared index.
+// The pages + question go to Ask NCLL's /api/wiki (Cloudflare Pages project ask-ncll), which holds the Claude key,
+// answers only from those pages and logs the question (prefix "w:", no names, only the wiki role).
+// Secret: WIKI_TOKEN (same value as ask-ncll's WIKI_TOKEN; kept in C:\NCLL\secrets\wiki-ask-token.txt).
+// The button is added to every wiki page by ncll-wiki-style (<script src="/__ask/widget.js">) but only shows on
+// pages in SCOPE. To widen the test: change SCOPE_ROOT / SCOPE_NAME. Role Logins is never read.
+// Turn off: remove the <script> line from ncll-wiki-style and redeploy, or delete this Worker's route.
+
+const WIKI = "https://wiki.ncllball.com";
+const ANSWER = "https://ask-ncll.pages.dev/api/wiki";
+const VOTE = "https://ask-ncll.pages.dev/api/vote";
+const SCOPE_NAME = "Photo Day";
+const SCOPE_COLLECTION = "6eb2ccdd-e2a5-4513-b500-3e71a6de47f3"; // Roles
+const SCOPE_ROOT = "b0bf58ce-9276-4149-acf0-4e7d6f884615";       // Photo Day Coordinator (and everything under it)
+const BLOCKED_COLLECTIONS = new Set(["2b6b4ec5-514b-4747-b967-3e03ba3729b4"]); // Role Logins: never sent anywhere
+
+const json = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: { "content-type": "application/json", "cache-control": "no-store" } });
+
+async function outline(path, body, cookie) {
+  const r = await fetch(`${WIKI}/api/${path}`, { method: "POST", headers: { "content-type": "application/json", accept: "application/json", cookie: cookie || "", origin: WIKI }, body: JSON.stringify(body || {}) });
+  if (!r.ok) { const e = new Error(`outline ${path} ${r.status}`); e.status = r.status; throw e; }
+  return (await r.json()).data;
+}
+
+async function scopeDocs(cookie) {
+  const tree = await outline("collections.documents", { id: SCOPE_COLLECTION }, cookie);
+  const find = (nodes) => { for (const n of nodes || []) { if (n.id === SCOPE_ROOT) return n; const f = find(n.children); if (f) return f; } return null; };
+  const root = find(tree);
+  const out = [];
+  const walk = (n) => { out.push({ id: n.id, title: n.title, url: n.url }); (n.children || []).forEach(walk); };
+  if (root) walk(root);
+  return out;
+}
+
+async function ask(request) {
+  const cookie = request.headers.get("cookie") || "";
+  let body; try { body = await request.json(); } catch { return json({ error: "Bad request." }, 400); }
+  const question = String(body.question || "").trim().slice(0, 800);
+  if (!question) return json({ error: "Ask a question." }, 400);
+  let auth;
+  try { auth = await outline("auth.info", {}, cookie); } catch (e) { return json({ error: "Sign in to the wiki first." }, 401); }
+  let list;
+  try { list = await scopeDocs(cookie); } catch (e) { return json({ error: "Couldn't read the wiki pages. Try again." }, 502); }
+  const docs = [];
+  for (const d of list.slice(0, 12)) {
+    try {
+      const info = await outline("documents.info", { id: d.id }, cookie);
+      if (BLOCKED_COLLECTIONS.has(info.collectionId)) continue;
+      docs.push({ title: info.title, url: WIKI + info.url, text: info.text || "" });
+    } catch { /* a page this person can't open is simply left out */ }
+  }
+  if (!docs.length) return json({ error: `You don't have access to the ${SCOPE_NAME} pages.` }, 403);
+  const r = await fetch(ANSWER, {
+    method: "POST",
+    headers: { "content-type": "application/json", "x-wiki-token": globalThis.__WIKI_TOKEN },
+    body: JSON.stringify({ question, history: body.history || [], scope: SCOPE_NAME, docs, meta: { role: auth.user?.role || "", page: String(body.page || "").slice(0, 200), ua: /Mobi|Android|iPhone/i.test(request.headers.get("user-agent") || "") ? "phone" : "computer" } }),
+  });
+  const out = await r.json().catch(() => ({ error: "Something went wrong." }));
+  return json(out, r.status);
+}
+
+const WIDGET = `(() => {
+  if (window.__ncllAsk) return; window.__ncllAsk = 1;
+  const RED = "#d71920", NAVY = "#0a2240";
+  let ids = null, open = false, history = [];
+  const host = document.createElement("div"); host.id = "ncll-ask";
+  const root = host.attachShadow({ mode: "open" });
+  root.innerHTML = \`<style>
+    :host{all:initial}
+    .fab{position:fixed;right:20px;bottom:44px;z-index:2147483000;background:\${RED};color:#fff;border:0;border-radius:999px;padding:10px 16px;font:600 14px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.25);cursor:pointer;display:none}
+    .panel{position:fixed;right:20px;bottom:44px;z-index:2147483001;width:min(400px,calc(100vw - 24px));height:min(560px,calc(100vh - 64px));background:#fff;border-radius:14px;box-shadow:0 10px 40px rgba(0,0,0,.3);display:none;flex-direction:column;overflow:hidden;font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;color:#1d2433}
+    .hd{background:\${NAVY};color:#fff;padding:10px 14px;display:flex;align-items:center;gap:8px}
+    .hd b{flex:1;font-size:15px}.hd small{opacity:.75;font-weight:400}
+    .x{background:none;border:0;color:#fff;font-size:20px;cursor:pointer;line-height:1}
+    .log{flex:1;overflow:auto;padding:12px 14px;display:flex;flex-direction:column;gap:10px}
+    .m{padding:8px 11px;border-radius:10px;max-width:92%;word-wrap:break-word}
+    .u{align-self:flex-end;background:#eef1f6}
+    .a{align-self:flex-start;background:#fff;border:1px solid #e3e7ee}
+    .a p{margin:0 0 6px}.a p:last-child{margin:0}.a ul,.a ol{margin:4px 0 6px;padding-left:20px}
+    .a a{color:\${RED}}
+    .th{margin-top:6px;display:flex;gap:6px}.th button{border:1px solid #d6dbe4;background:#fff;border-radius:6px;cursor:pointer;padding:2px 8px}
+    .th button.on{background:\${NAVY};color:#fff;border-color:\${NAVY}}
+    .hint{color:#5b6475;font-size:13px}
+    form{display:flex;gap:8px;padding:10px;border-top:1px solid #e3e7ee}
+    textarea{flex:1;resize:none;height:44px;border:1px solid #cfd6e2;border-radius:8px;padding:8px;font:inherit}
+    .send{background:\${RED};color:#fff;border:0;border-radius:8px;padding:0 14px;font-weight:600;cursor:pointer}
+    .ft{font-size:11.5px;color:#6b7383;padding:0 12px 8px}
+  </style>
+  <button class="fab">Ask the wiki</button>
+  <div class="panel" role="dialog" aria-label="Ask the wiki">
+    <div class="hd"><b>Ask the wiki <small>· Photo Day (test)</small></b><button class="x" aria-label="Close">×</button></div>
+    <div class="log"><div class="hint">Ask about Photo Day: the schedule, vendor, emails to send, what to do when. Answers come only from the Photo Day pages, with links.</div></div>
+    <form><textarea placeholder="Type a question" aria-label="Your question"></textarea><button class="send" type="submit">Ask</button></form>
+    <div class="ft">Test version. Questions are saved (without names) to improve the wiki.</div>
+  </div>\`;
+  const $ = (s) => root.querySelector(s);
+  const fab = $(".fab"), panel = $(".panel"), log = $(".log"), ta = $("textarea");
+  const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  function md(t) {
+    const inline = (s) => esc(s).replace(/\\[([^\\]]+)\\]\\(((?:https:\\/\\/wiki\\.ncllball\\.com)?\\/[^)\\s]*|https?:\\/\\/[^)\\s]+)\\)/g, '<a href="$2" target="_top">$1</a>').replace(/\\*\\*([^*]+)\\*\\*/g, "<b>$1</b>");
+    const out = []; let list = null;
+    for (const line of t.split(/\\n/)) {
+      const ul = line.match(/^\\s*[-*] (.*)/), ol = line.match(/^\\s*\\d+[.)] (.*)/);
+      if (ul || ol) { const tag = ul ? "ul" : "ol"; if (!list || list.tag !== tag) { if (list) out.push("</" + list.tag + ">"); list = { tag }; out.push("<" + tag + ">"); } out.push("<li>" + inline((ul || ol)[1]) + "</li>"); continue; }
+      if (list) { out.push("</" + list.tag + ">"); list = null; }
+      if (line.trim()) out.push("<p>" + inline(line) + "</p>");
+    }
+    if (list) out.push("</" + list.tag + ">");
+    return out.join("");
+  }
+  function add(cls, html) { const d = document.createElement("div"); d.className = "m " + cls; d.innerHTML = html; log.appendChild(d); log.scrollTop = log.scrollHeight; return d; }
+  function show(v) { open = v; panel.style.display = v ? "flex" : "none"; fab.style.display = v ? "none" : (inScope() ? "block" : "none"); if (v) ta.focus(); }
+  fab.onclick = () => show(true); $(".x").onclick = () => show(false);
+  ta.addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); $("form").requestSubmit(); } });
+  $("form").onsubmit = async (e) => {
+    e.preventDefault(); const q = ta.value.trim(); if (!q) return;
+    ta.value = ""; add("u", esc(q)); const a = add("a", '<span class="hint">Looking through the Photo Day pages…</span>');
+    try {
+      const r = await fetch("/__ask/ask", { method: "POST", headers: { "content-type": "application/json" }, credentials: "same-origin", body: JSON.stringify({ question: q, history, page: document.title }) });
+      const j = await r.json();
+      if (!r.ok || !j.answer) { a.innerHTML = esc(j.error || "Something went wrong."); return; }
+      a.innerHTML = md(j.answer);
+      history.push({ role: "user", text: q }, { role: "assistant", text: j.answer }); history = history.slice(-6);
+      if (j.id) {
+        const th = document.createElement("div"); th.className = "th"; th.innerHTML = '<button data-v="yes" aria-label="Helpful">👍</button><button data-v="no" aria-label="Not helpful">👎</button>';
+        th.onclick = (ev) => { const b = ev.target.closest("button"); if (!b) return; th.querySelectorAll("button").forEach((x) => x.classList.toggle("on", x === b)); fetch("/__ask/vote", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ id: j.id, helpful: b.dataset.v }) }); };
+        a.appendChild(th);
+      }
+      log.scrollTop = log.scrollHeight;
+    } catch { a.innerHTML = "Something went wrong. Try again."; }
+  };
+  const inScope = () => !!ids && ids.some((u) => location.pathname.includes(u));
+  function tick() { if (!open) fab.style.display = inScope() ? "block" : "none"; }
+  function start() {
+    document.body.appendChild(host);
+    fetch("/__ask/scope", { credentials: "same-origin" }).then((r) => r.json()).then((j) => { ids = j.ids || []; tick(); }).catch(() => {});
+    setInterval(tick, 800);
+  }
+  if (document.body) start(); else document.addEventListener("DOMContentLoaded", start);
+})();`;
+
+export default {
+  async fetch(request, env) {
+    globalThis.__WIKI_TOKEN = env.WIKI_TOKEN;
+    const url = new URL(request.url);
+    const path = url.pathname;
+    if (path === "/__ask/widget.js") return new Response(WIDGET, { headers: { "content-type": "application/javascript; charset=utf-8", "cache-control": "max-age=300" } });
+    if (path === "/__ask/scope" && request.method === "GET") {
+      try { const list = await scopeDocs(request.headers.get("cookie") || ""); return json({ scope: SCOPE_NAME, ids: list.map((d) => (d.url || "").split("-").pop()).filter(Boolean) }); }
+      catch { return json({ scope: SCOPE_NAME, ids: [] }); }
+    }
+    if (path === "/__ask/ask" && request.method === "POST") return ask(request);
+    if (path === "/__ask/vote" && request.method === "POST") {
+      const r = await fetch(VOTE, { method: "POST", headers: { "content-type": "application/json" }, body: await request.text() });
+      return json(await r.json().catch(() => ({})), r.status);
+    }
+    return json({ error: "Not found." }, 404);
+  },
+};

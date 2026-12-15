@@ -1,0 +1,9 @@
+name = "ncll-wiki-ask"
+main = "worker.js"
+compatibility_date = "2026-10-01"
+workers_dev = false
+
+# More specific than ncll-wiki-style's wiki.ncllball.com/*, so it wins for these paths.
+routes = [{ pattern = "wiki.ncllball.com/__ask/*", zone_name = "ncllball.com" }]
+
+# Secret (not in this file): WIKI_TOKEN. Set with `npx wrangler@4 secret put WIKI_TOKEN`.
