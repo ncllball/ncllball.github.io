@@ -6919,7 +6919,7 @@ a.askncll-bar-btn,
 a.askncll-bar-btn:visited {
     position: absolute;
     z-index: 5;
-    right: 18px;
+    right: 32px;
     /* the first module's red bar is 72px tall; its box gets 15px top padding from 769px up (skin) */
     top: 36px;
     transform: translateY(-50%);
