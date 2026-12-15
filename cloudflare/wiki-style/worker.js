@@ -26,6 +26,8 @@ a:has(> span > button[aria-label="Expand"]),a:has(> span > button[aria-label="Co
 a:has(> span > button[aria-label="Expand"]) > span > div,a:has(> span > button[aria-label="Collapse"]) > span > div{padding-right:16px}
 a:has(> span > button[aria-label="Expand"])::after,a:has(> span > button[aria-label="Collapse"])::after{content:"";position:absolute;right:12px;top:50%;width:6px;height:6px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-50%) rotate(-45deg);opacity:.5;pointer-events:none;transition:transform .15s}
 a:has(> span > button[aria-label="Collapse"])::after{transform:translateY(-75%) rotate(45deg)}
+/* hide it while the row is hovered or its menu is open: Outline's "..." menu shows in the same spot then (John 12/14) */
+div:hover > a:has(> span > button[aria-label])::after,a:has(> span > button[aria-label]):hover::after,div:focus-within > a:has(> span > button[aria-label])::after{opacity:0}
 `;
 
 export default {
