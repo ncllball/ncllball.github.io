@@ -8,14 +8,16 @@
 // answers only from those pages and logs the question (prefix "w:", no names, only the wiki role).
 // Secret: WIKI_TOKEN (same value as ask-ncll's WIKI_TOKEN; kept in C:\NCLL\secrets\wiki-ask-token.txt).
 // The button is added to every wiki page by ncll-wiki-style (<script src="/__ask/widget.js">) but only shows on
-// pages in SCOPE. To widen the test: change SCOPE_ROOT / SCOPE_NAME. Role Logins is never read.
+// pages in scope. To widen the test: add to SCOPE_ROOTS / SCOPE_COLLECTIONS. Role Logins is never read.
+// 12/14 (John: "what about league reference files"): League Reference collection added.
 // Turn off: remove the <script> line from ncll-wiki-style and redeploy, or delete this Worker's route.
 
 const WIKI = "https://wiki.ncllball.com";
 const ANSWER = "https://ask-ncll.pages.dev/api/wiki";
 const VOTE = "https://ask-ncll.pages.dev/api/vote";
-const SCOPE_NAME = "Photo Day";
-const SCOPE_ROOT = "b0bf58ce-9276-4149-acf0-4e7d6f884615";       // Photo Day Coordinator (and everything under it)
+const SCOPE_NAME = "Photo Day and League Reference";
+const SCOPE_ROOTS = ["b0bf58ce-9276-4149-acf0-4e7d6f884615"];       // Photo Day Coordinator (and everything under it)
+const SCOPE_COLLECTIONS = ["ab368c72-606b-4697-b9b4-fd560a2cbc05"]; // League Reference (whole collection)
 const BLOCKED_COLLECTIONS = new Set(["2b6b4ec5-514b-4747-b967-3e03ba3729b4"]); // Role Logins: never sent anywhere
 
 const json = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: { "content-type": "application/json", "cache-control": "no-store" } });
@@ -26,21 +28,73 @@ async function outline(path, body, cookie) {
   return (await r.json()).data;
 }
 
-// Walks down from the Photo Day page itself (not the Roles collection), so role accounts that only have the pages
-// "Shared with me" (e.g. Photo Day Organizer) work too. Each call is as the asker; pages they can't open are skipped.
-async function scopeDocs(cookie) {
-  const out = [], seen = new Set();
+// Which pages are in scope, as the asker (titles and ids only, no page text, so this stays cheap as the wiki grows).
+// Roots are walked from the page itself (not via the Roles collection) so share-only role accounts (e.g. Photo Day
+// Organizer) work too. Pages the asker can't open never come back from Outline, so they're simply not in the list.
+async function scopeIndex(cookie) {
+  const out = new Map();
   async function walk(id, depth) {
-    if (seen.has(id) || depth > 4 || out.length >= 12) return;
-    seen.add(id);
+    if (out.has(id) || depth > 5 || out.size > 400) return;
     let info; try { info = await outline("documents.info", { id }, cookie); } catch { return; }
     if (BLOCKED_COLLECTIONS.has(info.collectionId)) return;
-    out.push({ id: info.id, title: info.title, url: info.url, text: info.text || "" });
-    let kids = []; try { kids = await outline("documents.list", { parentDocumentId: id, limit: 25 }, cookie); } catch { /* none visible */ }
+    out.set(info.id, { id: info.id, title: info.title, url: info.url });
+    let kids = []; try { kids = await outline("documents.list", { parentDocumentId: id, limit: 100 }, cookie); } catch { /* none */ }
     for (const k of kids || []) await walk(k.id, depth + 1);
   }
-  await walk(SCOPE_ROOT, 0);
+  for (const r of SCOPE_ROOTS) await walk(r, 0);
+  for (const c of SCOPE_COLLECTIONS) {
+    if (BLOCKED_COLLECTIONS.has(c)) continue;
+    let tree = []; try { tree = await outline("collections.documents", { id: c }, cookie); } catch { continue; }
+    const flat = (n) => { if (!out.has(n.id)) out.set(n.id, { id: n.id, title: n.title, url: n.url }); (n.children || []).forEach(flat); };
+    (tree || []).forEach(flat);
+  }
   return out;
+}
+
+// Search step (John 12/14: "this is as small as it will ever be"): never read the whole scope. Run Outline's own
+// search as the asker, keep in-scope hits, rank them, and read only the best few pages plus the page being viewed.
+const STOP = new Set("the a an and or but of to in on for with at by from is are was were be been do does did how what when where who whom which why can could should would will i me my we our you your it its this that these those there here about into as if than then so not no yes any all some get got need have has had am pm per vs".split(" "));
+async function findDocs(question, pageUrlId, index, cookie, history) {
+  const words = [...new Set((question.toLowerCase().match(/[a-z0-9@'’]+/g) || []).map((w) => w.replace(/['’]s$/, "")).filter((w) => w.length > 2 && !STOP.has(w)))];
+  const stem = (w) => w.replace(/(ing|ed|es|s)$/, "");
+  const stems = words.map(stem);
+  const cand = new Map();  // id -> {id, title, url, score, snippet}
+  const bump = (d, pts, snippet) => { const c = cand.get(d.id) || { id: d.id, title: d.title, url: d.url, score: 0, snippet: "" }; c.score += pts; if (snippet && !c.snippet) c.snippet = snippet; cand.set(d.id, c); };
+  // 1) Titles of every in-scope page (cheap: the index has them all).
+  for (const d of index.values()) {
+    const tw = (d.title || "").toLowerCase().match(/[a-z0-9@]+/g) || [];
+    const hit = stems.filter((s) => tw.some((t) => stem(t) === s)).length;
+    if (hit) bump(d, hit * 3);
+  }
+  // 2) Outline's own full-text search, as the asker; earlier hits count more.
+  const queries = [words.join(" "), ...[...words].sort((a, b) => b.length - a.length).slice(0, 5)].filter(Boolean);
+  const results = await Promise.all(queries.map((q) => outline("documents.search", { query: q, limit: 25 }, cookie).catch(() => [])));
+  results.forEach((hits, qi) => (hits || []).forEach((h, pos) => {
+    const d = h.document; if (!d || !index.has(d.id)) return;
+    bump(index.get(d.id), (qi === 0 ? 4 : 1) * (1 + (25 - pos) / 25), (h.context || "").replace(/<[^>]+>/g, "").slice(0, 300));
+  }));
+  const current = [...index.values()].find((d) => pageUrlId && (d.url || "").endsWith("-" + pageUrlId));
+  const top = [...cand.values()].sort((a, b) => b.score - a.score).slice(0, 15);
+  // 3) Claude picks which of the top candidates to read (falls back to the top scores if that step fails).
+  let pick = top.slice(0, 5).map((c) => c.id);
+  if (top.length > 3) {
+    try {
+      const r = await fetch(ANSWER, { method: "POST", headers: { "content-type": "application/json", "x-wiki-token": globalThis.__WIKI_TOKEN },
+        body: JSON.stringify({ mode: "pick", question, history: history || [], candidates: top.map((c, i) => ({ n: i + 1, title: c.title, snippet: c.snippet })) }) });
+      const j = await r.json();
+      const chosen = (j.picks || []).map((n) => top[n - 1]).filter(Boolean).map((c) => c.id);
+      if (chosen.length) pick = chosen.slice(0, 5);
+    } catch { /* keep the score-based pick */ }
+  }
+  pick = [...new Set([...pick, ...(current ? [current.id] : [])])].slice(0, 6);
+  const infos = await Promise.all(pick.map((id) => outline("documents.info", { id }, cookie).catch(() => null)));
+  const docs = []; let budget = 100000;
+  for (const info of infos) {
+    if (!info || BLOCKED_COLLECTIONS.has(info.collectionId) || !(info.text || "").trim() || budget <= 0) continue;
+    const text = info.text.slice(0, Math.min(35000, budget)); budget -= text.length;
+    docs.push({ title: info.title, url: WIKI + info.url, text });
+  }
+  return docs;
 }
 
 async function ask(request) {
@@ -50,10 +104,10 @@ async function ask(request) {
   if (!question) return json({ error: "Ask a question." }, 400);
   let auth;
   try { auth = await outline("auth.info", {}, cookie); } catch (e) { return json({ error: "Sign in to the wiki first." }, 401); }
-  let list;
-  try { list = await scopeDocs(cookie); } catch (e) { return json({ error: "Couldn't read the wiki pages. Try again." }, 502); }
-  const docs = list.map((d) => ({ title: d.title, url: WIKI + d.url, text: d.text }));
-  if (!docs.length) return json({ error: `You don't have access to the ${SCOPE_NAME} pages.` }, 403);
+  let index, docs;
+  try { index = await scopeIndex(cookie); docs = await findDocs(question, String(body.pageId || ""), index, cookie, body.history); }
+  catch (e) { return json({ error: "Couldn't read the wiki pages. Try again." }, 502); }
+  if (!index.size) return json({ error: `You don't have access to the ${SCOPE_NAME} pages.` }, 403);
   const r = await fetch(ANSWER, {
     method: "POST",
     headers: { "content-type": "application/json", "x-wiki-token": globalThis.__WIKI_TOKEN },
@@ -94,8 +148,8 @@ const WIDGET = `(() => {
   </style>
   <button class="fab">Ask the wiki</button>
   <div class="panel" role="dialog" aria-label="Ask the wiki">
-    <div class="hd"><b>Ask the wiki <small>· Photo Day (test)</small></b><button class="x" aria-label="Close">×</button></div>
-    <div class="log"><div class="hint">Ask about Photo Day: the schedule, vendor, emails to send, what to do when. Answers come only from the Photo Day pages, with links.</div></div>
+    <div class="hd"><b>Ask the wiki <small>· test</small></b><button class="x" aria-label="Close">×</button></div>
+    <div class="log"><div class="hint">Ask about Photo Day or anything in League Reference (Sports Connect how-tos, field names, naming, board meetings…). Answers come only from those wiki pages, with links.</div></div>
     <form><textarea placeholder="Type a question" aria-label="Your question"></textarea><button class="send" type="submit">Ask</button></form>
     <div class="ft">Test version. Questions are saved (without names) to improve the wiki.</div>
   </div>\`;
@@ -120,9 +174,9 @@ const WIDGET = `(() => {
   ta.addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); $("form").requestSubmit(); } });
   $("form").onsubmit = async (e) => {
     e.preventDefault(); const q = ta.value.trim(); if (!q) return;
-    ta.value = ""; add("u", esc(q)); const a = add("a", '<span class="hint">Looking through the Photo Day pages…</span>');
+    ta.value = ""; add("u", esc(q)); const a = add("a", '<span class="hint">Looking through the wiki pages…</span>');
     try {
-      const r = await fetch("/__ask/ask", { method: "POST", headers: { "content-type": "application/json" }, credentials: "same-origin", body: JSON.stringify({ question: q, history, page: document.title }) });
+      const r = await fetch("/__ask/ask", { method: "POST", headers: { "content-type": "application/json" }, credentials: "same-origin", body: JSON.stringify({ question: q, history, page: document.title, pageId: (location.pathname.match(/-([A-Za-z0-9]{8,12})(?:\\/|$)/) || [])[1] || "" }) });
       const j = await r.json();
       if (!r.ok || !j.answer) { a.innerHTML = esc(j.error || "Something went wrong."); return; }
       a.innerHTML = md(j.answer);
@@ -152,7 +206,7 @@ export default {
     const path = url.pathname;
     if (path === "/__ask/widget.js") return new Response(WIDGET, { headers: { "content-type": "application/javascript; charset=utf-8", "cache-control": "max-age=60" } });
     if (path === "/__ask/scope" && request.method === "GET") {
-      try { const list = await scopeDocs(request.headers.get("cookie") || ""); return json({ scope: SCOPE_NAME, ids: list.map((d) => (d.url || "").split("-").pop()).filter(Boolean) }); }
+      try { const index = await scopeIndex(request.headers.get("cookie") || ""); return json({ scope: SCOPE_NAME, ids: [...index.values()].map((d) => (d.url || "").split("-").pop()).filter(Boolean) }); }
       catch { return json({ scope: SCOPE_NAME, ids: [] }); }
     }
     if (path === "/__ask/ask" && request.method === "POST") return ask(request);
