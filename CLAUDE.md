@@ -69,7 +69,7 @@ The site stylesheet is `assets/css.css`. It's served from Cloudflare Pages (proj
 
 ## Wiki style Worker (wiki.ncllball.com)
 
-`cloudflare/wiki-style/` is a Cloudflare Worker (`ncll-wiki-style`, route `wiki.ncllball.com/*`, admin@ account) that adds a small `<style id="ncll-wiki-style">` to every wiki page: all code blocks wrap, and ```` ```text ```` code blocks (used for email templates, so readers get Outline's Copy button) drop line numbers and use the normal font. Deploy: `cd cloudflare/wiki-style && npx wrangler@4 deploy`. To undo: delete the route/Worker in the Cloudflare dashboard; Outline itself is untouched. Set up 2026-12-10 with John.
+`cloudflare/wiki-style/` is a Cloudflare Worker (`ncll-wiki-style`, route `wiki.ncllball.com/*`, admin@ account) that adds a small `<style id="ncll-wiki-style">` to every wiki page: all code blocks wrap, and ```` ```text ```` code blocks (used for email templates, so readers get Outline's Copy button) drop line numbers and use the normal font. It also puts an always-visible arrow on sidebar rows that have sub-pages (Outline shows its own only on hover; John 2026-12-14). Deploy: `cd cloudflare/wiki-style && npx wrangler@4 deploy`. To undo: delete the route/Worker in the Cloudflare dashboard; Outline itself is untouched. Set up 2026-12-10 with John.
 
 ## Standard Stylesheet Links
 

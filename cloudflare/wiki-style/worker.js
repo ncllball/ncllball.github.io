@@ -19,6 +19,13 @@ a[href="/search"] > div > svg,a[href="/search"] svg:first-of-type{background:url
 a[href="/search"] svg:first-of-type > *{display:none}
 a[href="/drafts"] > div > svg,a[href="/drafts"] svg:first-of-type{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d71920' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20 17 7'/%3E%3Cpath d='M15 5l4 4 1.5-1.5a2.8 2.8 0 0 0-4-4z'/%3E%3Ccircle cx='6' cy='6' r='2'/%3E%3C/svg%3E") center/20px 20px no-repeat}
 a[href="/drafts"] svg:first-of-type > *{display:none}
+/* sidebar: always-visible arrow on rows that have sub-pages (Outline shows its expand arrow only on hover, so
+   readers missed sub-pages; John 2026-12-14). Keys off Outline's own Expand/Collapse button, which only rows
+   with children have. If an Outline update renames it, the arrows just stop showing. */
+a:has(> span > button[aria-label="Expand"]),a:has(> span > button[aria-label="Collapse"]){position:relative}
+a:has(> span > button[aria-label="Expand"]) > span > div,a:has(> span > button[aria-label="Collapse"]) > span > div{padding-right:16px}
+a:has(> span > button[aria-label="Expand"])::after,a:has(> span > button[aria-label="Collapse"])::after{content:"";position:absolute;right:12px;top:50%;width:6px;height:6px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-50%) rotate(-45deg);opacity:.5;pointer-events:none;transition:transform .15s}
+a:has(> span > button[aria-label="Collapse"])::after{transform:translateY(-75%) rotate(45deg)}
 `;
 
 export default {
