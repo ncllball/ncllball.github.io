@@ -15,7 +15,6 @@ const WIKI = "https://wiki.ncllball.com";
 const ANSWER = "https://ask-ncll.pages.dev/api/wiki";
 const VOTE = "https://ask-ncll.pages.dev/api/vote";
 const SCOPE_NAME = "Photo Day";
-const SCOPE_COLLECTION = "6eb2ccdd-e2a5-4513-b500-3e71a6de47f3"; // Roles
 const SCOPE_ROOT = "b0bf58ce-9276-4149-acf0-4e7d6f884615";       // Photo Day Coordinator (and everything under it)
 const BLOCKED_COLLECTIONS = new Set(["2b6b4ec5-514b-4747-b967-3e03ba3729b4"]); // Role Logins: never sent anywhere
 
@@ -27,13 +26,20 @@ async function outline(path, body, cookie) {
   return (await r.json()).data;
 }
 
+// Walks down from the Photo Day page itself (not the Roles collection), so role accounts that only have the pages
+// "Shared with me" (e.g. Photo Day Organizer) work too. Each call is as the asker; pages they can't open are skipped.
 async function scopeDocs(cookie) {
-  const tree = await outline("collections.documents", { id: SCOPE_COLLECTION }, cookie);
-  const find = (nodes) => { for (const n of nodes || []) { if (n.id === SCOPE_ROOT) return n; const f = find(n.children); if (f) return f; } return null; };
-  const root = find(tree);
-  const out = [];
-  const walk = (n) => { out.push({ id: n.id, title: n.title, url: n.url }); (n.children || []).forEach(walk); };
-  if (root) walk(root);
+  const out = [], seen = new Set();
+  async function walk(id, depth) {
+    if (seen.has(id) || depth > 4 || out.length >= 12) return;
+    seen.add(id);
+    let info; try { info = await outline("documents.info", { id }, cookie); } catch { return; }
+    if (BLOCKED_COLLECTIONS.has(info.collectionId)) return;
+    out.push({ id: info.id, title: info.title, url: info.url, text: info.text || "" });
+    let kids = []; try { kids = await outline("documents.list", { parentDocumentId: id, limit: 25 }, cookie); } catch { /* none visible */ }
+    for (const k of kids || []) await walk(k.id, depth + 1);
+  }
+  await walk(SCOPE_ROOT, 0);
   return out;
 }
 
@@ -46,14 +52,7 @@ async function ask(request) {
   try { auth = await outline("auth.info", {}, cookie); } catch (e) { return json({ error: "Sign in to the wiki first." }, 401); }
   let list;
   try { list = await scopeDocs(cookie); } catch (e) { return json({ error: "Couldn't read the wiki pages. Try again." }, 502); }
-  const docs = [];
-  for (const d of list.slice(0, 12)) {
-    try {
-      const info = await outline("documents.info", { id: d.id }, cookie);
-      if (BLOCKED_COLLECTIONS.has(info.collectionId)) continue;
-      docs.push({ title: info.title, url: WIKI + info.url, text: info.text || "" });
-    } catch { /* a page this person can't open is simply left out */ }
-  }
+  const docs = list.map((d) => ({ title: d.title, url: WIKI + d.url, text: d.text }));
   if (!docs.length) return json({ error: `You don't have access to the ${SCOPE_NAME} pages.` }, 403);
   const r = await fetch(ANSWER, {
     method: "POST",
