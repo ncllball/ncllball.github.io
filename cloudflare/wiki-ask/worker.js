@@ -69,6 +69,8 @@ const WIDGET = `(() => {
   let ids = null, open = false, history = [];
   const host = document.createElement("div"); host.id = "ncll-ask";
   const root = host.attachShadow({ mode: "open" });
+  // Keep typing inside the panel: otherwise Outline's keyboard shortcuts (e.g. jump to Search) see the keys (John 12/14).
+  for (const t of ["keydown", "keyup", "keypress"]) host.addEventListener(t, (e) => e.stopPropagation());
   root.innerHTML = \`<style>
     :host{all:initial}
     .fab{position:fixed;right:20px;bottom:44px;z-index:2147483000;background:\${RED};color:#fff;border:0;border-radius:999px;padding:10px 16px;font:600 14px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.25);cursor:pointer;display:none}
@@ -148,7 +150,7 @@ export default {
     globalThis.__WIKI_TOKEN = env.WIKI_TOKEN;
     const url = new URL(request.url);
     const path = url.pathname;
-    if (path === "/__ask/widget.js") return new Response(WIDGET, { headers: { "content-type": "application/javascript; charset=utf-8", "cache-control": "max-age=300" } });
+    if (path === "/__ask/widget.js") return new Response(WIDGET, { headers: { "content-type": "application/javascript; charset=utf-8", "cache-control": "max-age=60" } });
     if (path === "/__ask/scope" && request.method === "GET") {
       try { const list = await scopeDocs(request.headers.get("cookie") || ""); return json({ scope: SCOPE_NAME, ids: list.map((d) => (d.url || "").split("-").pop()).filter(Boolean) }); }
       catch { return json({ scope: SCOPE_NAME, ids: [] }); }
