@@ -30,15 +30,59 @@ a:has(> span > button[aria-label="Collapse"])::after{transform:translateY(-75%) 
 div:hover > a:has(> span > button[aria-label])::after,a:has(> span > button[aria-label]):hover::after,div:focus-within > a:has(> span > button[aria-label])::after{opacity:0}
 `;
 
+// NCLL tools in a panel (John 2026-12-15: "embed it in the wiki"). Any wiki link to an NCLL tool page on
+// ncllball.github.io/tools/ (first one: the League Age and Division Finder) opens in a panel over the page instead
+// of a new tab; Ctrl/Cmd-click still opens a tab. The tool is never inserted into the page text itself: wiki pages
+// are live editors, and anything added inside them could be saved into the document. Served from this Worker at
+// /__ncll/embed.js because the wiki's CSP only runs scripts from wiki.ncllball.com. Turn off: remove the
+// <script src="/__ncll/embed.js"> part of the head line below and redeploy.
+const EMBED_PREFIXES = ["https://ncllball.github.io/tools/"];
+const EMBED = `(() => {
+  if (window.__ncllEmbed) return; window.__ncllEmbed = 1;
+  const PREFIXES = ${JSON.stringify(EMBED_PREFIXES)};
+  let wrap = null;
+  function close() { if (!wrap) return; wrap.style.display = "none"; wrap.querySelector("iframe").src = "about:blank"; }
+  function open(url, title) {
+    if (!wrap) {
+      wrap = document.createElement("div");
+      wrap.id = "ncll-embed";
+      wrap.setAttribute("style", "position:fixed;inset:0;z-index:2147483002;background:rgba(10,34,64,.45);display:none;align-items:center;justify-content:center;padding:16px");
+      wrap.innerHTML = '<div role="dialog" aria-modal="true" style="background:#fff;border-radius:14px;box-shadow:0 10px 40px rgba(0,0,0,.3);width:min(620px,100%);height:min(720px,100%);display:flex;flex-direction:column;overflow:hidden;font:14px/1.4 system-ui,-apple-system,Segoe UI,sans-serif">'
+        + '<div style="display:flex;align-items:center;gap:8px;padding:10px 14px;background:#0a2240;color:#fff"><strong class="t" style="flex:1;font-size:15px"></strong>'
+        + '<a class="o" target="_blank" rel="noopener" style="color:#fff;text-decoration:underline;font-size:13px">Open in new tab</a>'
+        + '<button class="x" aria-label="Close" style="background:none;border:0;color:#fff;font-size:22px;line-height:1;cursor:pointer;padding:0 4px">&times;</button></div>'
+        + '<iframe title="NCLL tool" style="flex:1;border:0;width:100%"></iframe></div>';
+      document.body.appendChild(wrap);
+      wrap.querySelector(".x").addEventListener("click", close);
+      wrap.addEventListener("click", (e) => { if (e.target === wrap) close(); });
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape") close(); });
+    }
+    wrap.querySelector(".t").textContent = title;
+    wrap.querySelector("a.o").href = url;
+    wrap.querySelector("iframe").src = url;
+    wrap.style.display = "flex";
+  }
+  document.addEventListener("click", (e) => {
+    if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const a = e.target && e.target.closest && e.target.closest("a[href]");
+    if (!a || !PREFIXES.some((p) => a.href.startsWith(p))) return;
+    e.preventDefault(); e.stopPropagation();
+    open(a.href, (a.textContent || "").trim() || "NCLL tool");
+  }, true);
+})();`;
+
 export default {
 	async fetch(request) {
+		if (new URL(request.url).pathname === "/__ncll/embed.js") {
+			return new Response(EMBED, { headers: { "content-type": "application/javascript; charset=utf-8", "cache-control": "max-age=60" } });
+		}
 		const response = await fetch(request);
 		const type = response.headers.get("content-type") || "";
 		if (!type.includes("text/html")) return response;
 		return new HTMLRewriter()
 			// The "Ask the wiki" button (cloudflare/wiki-ask, route /__ask/*). It shows only on pages in its scope
 			// (Photo Day test, 2026-12-14). Remove this script line to turn the button off everywhere.
-			.on("head", { element(el) { el.append(`<style id="ncll-wiki-style">${CSS}</style><script src="/__ask/widget.js?v=4" defer></script>`, { html: true }); } })
+			.on("head", { element(el) { el.append(`<style id="ncll-wiki-style">${CSS}</style><script src="/__ask/widget.js?v=4" defer></script><script src="/__ncll/embed.js?v=1" defer></script>`, { html: true }); } })
 			.transform(response);
 	},
 };
