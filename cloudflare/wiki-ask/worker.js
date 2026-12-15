@@ -1,24 +1,29 @@
 // ncll-wiki-ask: "Ask the wiki" on wiki.ncllball.com (self-hosted Outline). Route: wiki.ncllball.com/__ask/*
-// Started 2026-12-14 as a test on the Photo Day Coordinator pages (John: "build the photo day test and i want to
-// capture the question log").
+// Started 2026-12-14 as a test on the Photo Day pages; same night widened to League Reference, then the whole wiki
+// (John: "add the rest of the wiki to the scope"). Question log captured (John: "i want to capture the question log").
 //
-// How it keeps permissions: every Outline call below is made WITH THE ASKER'S OWN WIKI LOGIN (their cookie is
-// passed through), so Outline only returns pages that person can already open. There is no shared index.
-// The pages + question go to Ask NCLL's /api/wiki (Cloudflare Pages project ask-ncll), which holds the Claude key,
-// answers only from those pages and logs the question (prefix "w:", no names, only the wiki role).
+// How it keeps permissions: every Outline call is made WITH THE ASKER'S OWN WIKI LOGIN (their cookie is passed
+// through), so Outline only returns pages that person can already open. There is no shared index.
+// Never read: Role Logins, anyone's Personal collection, and the not-reviewed collections (John 12/14: "leave them
+// out until theyre reviewed"; move a page to a reviewed collection and it's in).
+// Each question: (1) title match over the asker's collections, (2) Outline search as the asker, rank-weighted,
+// (3) Claude picks up to 5 of the top 15 (ask-ncll /api/wiki mode "pick"), (4) answer from those + the page being
+// viewed (ask-ncll /api/wiki, which holds the Claude key and logs the question: prefix "w:", no names, wiki role only).
+// Only a handful of pages are read per question, so cost and speed stay flat as the wiki grows.
 // Secret: WIKI_TOKEN (same value as ask-ncll's WIKI_TOKEN; kept in C:\NCLL\secrets\wiki-ask-token.txt).
-// The button is added to every wiki page by ncll-wiki-style (<script src="/__ask/widget.js">) but only shows on
-// pages in scope. To widen the test: add to SCOPE_ROOTS / SCOPE_COLLECTIONS. Role Logins is never read.
-// 12/14 (John: "what about league reference files"): League Reference collection added.
+// The button script is added to every wiki page by ncll-wiki-style; it shows on document and collection pages.
 // Turn off: remove the <script> line from ncll-wiki-style and redeploy, or delete this Worker's route.
 
 const WIKI = "https://wiki.ncllball.com";
 const ANSWER = "https://ask-ncll.pages.dev/api/wiki";
 const VOTE = "https://ask-ncll.pages.dev/api/vote";
-const SCOPE_NAME = "Photo Day and League Reference";
-const SCOPE_ROOTS = ["b0bf58ce-9276-4149-acf0-4e7d6f884615"];       // Photo Day Coordinator (and everything under it)
-const SCOPE_COLLECTIONS = ["ab368c72-606b-4697-b9b4-fd560a2cbc05"]; // League Reference (whole collection)
+const SCOPE_NAME = "the whole wiki";
 const BLOCKED_COLLECTIONS = new Set(["2b6b4ec5-514b-4747-b967-3e03ba3729b4"]); // Role Logins: never sent anywhere
+const UNREVIEWED_COLLECTIONS = new Set([
+  "1ed21edb-3f08-4794-927e-639d3edee15a", // Review Queue
+  "e072279c-2fd5-42d6-b5cd-36ae2357c364", // Roles — not reviewed yet
+  "73d4ad22-d39e-4315-8d75-411831434f80", // Board — not reviewed yet
+]);
 
 const json = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: { "content-type": "application/json", "cache-control": "no-store" } });
 
@@ -28,71 +33,70 @@ async function outline(path, body, cookie) {
   return (await r.json()).data;
 }
 
-// Which pages are in scope, as the asker (titles and ids only, no page text, so this stays cheap as the wiki grows).
-// Roots are walked from the page itself (not via the Roles collection) so share-only role accounts (e.g. Photo Day
-// Organizer) work too. Pages the asker can't open never come back from Outline, so they're simply not in the list.
+// The asker's collections (minus Role Logins and Personal) and their page titles. Titles and ids only, no text.
 async function scopeIndex(cookie) {
-  const out = new Map();
-  async function walk(id, depth) {
-    if (out.has(id) || depth > 5 || out.size > 400) return;
-    let info; try { info = await outline("documents.info", { id }, cookie); } catch { return; }
-    if (BLOCKED_COLLECTIONS.has(info.collectionId)) return;
-    out.set(info.id, { id: info.id, title: info.title, url: info.url });
-    let kids = []; try { kids = await outline("documents.list", { parentDocumentId: id, limit: 100 }, cookie); } catch { /* none */ }
-    for (const k of kids || []) await walk(k.id, depth + 1);
-  }
-  for (const r of SCOPE_ROOTS) await walk(r, 0);
-  for (const c of SCOPE_COLLECTIONS) {
-    if (BLOCKED_COLLECTIONS.has(c)) continue;
-    let tree = []; try { tree = await outline("collections.documents", { id: c }, cookie); } catch { continue; }
-    const flat = (n) => { if (!out.has(n.id)) out.set(n.id, { id: n.id, title: n.title, url: n.url }); (n.children || []).forEach(flat); };
+  const cols = (await outline("collections.list", { limit: 100 }, cookie)) || [];
+  const allowed = new Map(), skip = new Set([...BLOCKED_COLLECTIONS, ...UNREVIEWED_COLLECTIONS]);  // John 12/14: leave unreviewed out until reviewed
+  for (const c of cols) { if (c.isPersonal || /^personal$/i.test(c.name || "")) skip.add(c.id); else if (!skip.has(c.id)) allowed.set(c.id, c.name); }
+  const index = new Map();
+  const trees = await Promise.all([...allowed.keys()].map((id) => outline("collections.documents", { id }, cookie).then((t) => [id, t]).catch(() => [id, []])));
+  for (const [cid, tree] of trees) {
+    const flat = (n) => { if (!index.has(n.id)) index.set(n.id, { id: n.id, title: n.title, url: n.url, collectionId: cid }); (n.children || []).forEach(flat); };
     (tree || []).forEach(flat);
   }
-  return out;
+  return { index, skip, allowed };
 }
 
-// Search step (John 12/14: "this is as small as it will ever be"): never read the whole scope. Run Outline's own
-// search as the asker, keep in-scope hits, rank them, and read only the best few pages plus the page being viewed.
 const STOP = new Set("the a an and or but of to in on for with at by from is are was were be been do does did how what when where who whom which why can could should would will i me my we our you your it its this that these those there here about into as if than then so not no yes any all some get got need have has had am pm per vs".split(" "));
-async function findDocs(question, pageUrlId, index, cookie, history) {
+async function findDocs(question, pageUrlId, scope, cookie, history) {
+  const { index, skip } = scope;
   const words = [...new Set((question.toLowerCase().match(/[a-z0-9@'’]+/g) || []).map((w) => w.replace(/['’]s$/, "")).filter((w) => w.length > 2 && !STOP.has(w)))];
   const stem = (w) => w.replace(/(ing|ed|es|s)$/, "");
   const stems = words.map(stem);
-  const cand = new Map();  // id -> {id, title, url, score, snippet}
-  const bump = (d, pts, snippet) => { const c = cand.get(d.id) || { id: d.id, title: d.title, url: d.url, score: 0, snippet: "" }; c.score += pts; if (snippet && !c.snippet) c.snippet = snippet; cand.set(d.id, c); };
-  // 1) Titles of every in-scope page (cheap: the index has them all).
+  const cand = new Map();
+  const bump = (d, pts, snippet) => { const c = cand.get(d.id) || { id: d.id, title: d.title, url: d.url, collectionId: d.collectionId, score: 0, snippet: "" }; c.score += pts; if (snippet && !c.snippet) c.snippet = snippet; cand.set(d.id, c); };
+  // 1) Titles of every page in the asker's collections.
   for (const d of index.values()) {
     const tw = (d.title || "").toLowerCase().match(/[a-z0-9@]+/g) || [];
     const hit = stems.filter((s) => tw.some((t) => stem(t) === s)).length;
     if (hit) bump(d, hit * 3);
   }
-  // 2) Outline's own full-text search, as the asker; earlier hits count more.
+  // 2) Outline's full-text search as the asker (also finds pages only "Shared with me"); earlier hits count more.
   const queries = [words.join(" "), ...[...words].sort((a, b) => b.length - a.length).slice(0, 5)].filter(Boolean);
   const results = await Promise.all(queries.map((q) => outline("documents.search", { query: q, limit: 25 }, cookie).catch(() => [])));
   results.forEach((hits, qi) => (hits || []).forEach((h, pos) => {
-    const d = h.document; if (!d || !index.has(d.id)) return;
-    bump(index.get(d.id), (qi === 0 ? 4 : 1) * (1 + (25 - pos) / 25), (h.context || "").replace(/<[^>]+>/g, "").slice(0, 300));
+    const d = h.document; if (!d || !d.collectionId || skip.has(d.collectionId)) return;
+    if (d.archivedAt) return;
+    bump({ id: d.id, title: d.title, url: d.url, collectionId: d.collectionId }, (qi === 0 ? 4 : 1) * (1 + (25 - pos) / 25), (h.context || "").replace(/<[^>]+>/g, "").slice(0, 300));
   }));
-  const current = [...index.values()].find((d) => pageUrlId && (d.url || "").endsWith("-" + pageUrlId));
+  // Search also returns pages from archived collections (e.g. Coaches, archived 11/13): check any collection that
+  // isn't one of the asker's active ones and drop it if archived. A collection the asker can't look up (pages only
+  // "Shared with me") is kept, since Outline gave them the page.
+  const unknown = [...new Set([...cand.values()].map((c) => c.collectionId).filter((id) => id && !scope.allowed.has(id) && !skip.has(id)))];
+  const infos0 = await Promise.all(unknown.map((id) => outline("collections.info", { id }, cookie).then((c) => [id, c]).catch(() => [id, null])));
+  for (const [id, c] of infos0) if (c && c.archivedAt) skip.add(id);
+  for (const [id, c] of [...cand.entries()]) if (skip.has(c.collectionId) || (c.archivedAt)) cand.delete(id);
   const top = [...cand.values()].sort((a, b) => b.score - a.score).slice(0, 15);
-  // 3) Claude picks which of the top candidates to read (falls back to the top scores if that step fails).
+  // 3) Claude picks which candidates to read (falls back to the top scores if that step fails).
   let pick = top.slice(0, 5).map((c) => c.id);
   if (top.length > 3) {
     try {
       const r = await fetch(ANSWER, { method: "POST", headers: { "content-type": "application/json", "x-wiki-token": globalThis.__WIKI_TOKEN },
-        body: JSON.stringify({ mode: "pick", question, history: history || [], candidates: top.map((c, i) => ({ n: i + 1, title: c.title, snippet: c.snippet })) }) });
+        body: JSON.stringify({ mode: "pick", question, history: history || [], candidates: top.map((c, i) => ({ n: i + 1, title: c.title + (UNREVIEWED_COLLECTIONS.has(c.collectionId) ? " (not reviewed yet)" : ""), snippet: c.snippet })) }) });
       const j = await r.json();
       const chosen = (j.picks || []).map((n) => top[n - 1]).filter(Boolean).map((c) => c.id);
       if (chosen.length) pick = chosen.slice(0, 5);
     } catch { /* keep the score-based pick */ }
   }
-  pick = [...new Set([...pick, ...(current ? [current.id] : [])])].slice(0, 6);
-  const infos = await Promise.all(pick.map((id) => outline("documents.info", { id }, cookie).catch(() => null)));
-  const docs = []; let budget = 100000;
+  // 4) Read the picks plus the page being viewed (Outline accepts the url id), as the asker.
+  const ids = [...new Set([...(pageUrlId ? [pageUrlId] : []), ...pick])].slice(0, 6);
+  const infos = await Promise.all(ids.map((id) => outline("documents.info", { id }, cookie).catch(() => null)));
+  const docs = [], seen = new Set(); let budget = 100000;
   for (const info of infos) {
-    if (!info || BLOCKED_COLLECTIONS.has(info.collectionId) || !(info.text || "").trim() || budget <= 0) continue;
+    if (!info || seen.has(info.id) || !info.collectionId || info.archivedAt || skip.has(info.collectionId) || !(info.text || "").trim() || budget <= 0) continue;
+    seen.add(info.id);
     const text = info.text.slice(0, Math.min(35000, budget)); budget -= text.length;
-    docs.push({ title: info.title, url: WIKI + info.url, text });
+    docs.push({ title: info.title, url: WIKI + info.url, text, reviewed: !UNREVIEWED_COLLECTIONS.has(info.collectionId) });
   }
   return docs;
 }
@@ -104,10 +108,9 @@ async function ask(request) {
   if (!question) return json({ error: "Ask a question." }, 400);
   let auth;
   try { auth = await outline("auth.info", {}, cookie); } catch (e) { return json({ error: "Sign in to the wiki first." }, 401); }
-  let index, docs;
-  try { index = await scopeIndex(cookie); docs = await findDocs(question, String(body.pageId || ""), index, cookie, body.history); }
+  let docs;
+  try { const scope = await scopeIndex(cookie); docs = await findDocs(question, String(body.pageId || ""), scope, cookie, body.history); }
   catch (e) { return json({ error: "Couldn't read the wiki pages. Try again." }, 502); }
-  if (!index.size) return json({ error: `You don't have access to the ${SCOPE_NAME} pages.` }, 403);
   const r = await fetch(ANSWER, {
     method: "POST",
     headers: { "content-type": "application/json", "x-wiki-token": globalThis.__WIKI_TOKEN },
@@ -149,7 +152,7 @@ const WIDGET = `(() => {
   <button class="fab">Ask the wiki</button>
   <div class="panel" role="dialog" aria-label="Ask the wiki">
     <div class="hd"><b>Ask the wiki <small>· test</small></b><button class="x" aria-label="Close">×</button></div>
-    <div class="log"><div class="hint">Ask about Photo Day or anything in League Reference (Sports Connect how-tos, field names, naming, board meetings…). Answers come only from those wiki pages, with links.</div></div>
+    <div class="log"><div class="hint">Ask anything the wiki covers: how-tos, roles, rules, emails to send, who to contact. Answers come only from wiki pages you can open, with links.</div></div>
     <form><textarea placeholder="Type a question" aria-label="Your question"></textarea><button class="send" type="submit">Ask</button></form>
     <div class="ft">Test version. Questions are saved (without names) to improve the wiki.</div>
   </div>\`;
@@ -189,7 +192,7 @@ const WIDGET = `(() => {
       log.scrollTop = log.scrollHeight;
     } catch { a.innerHTML = "Something went wrong. Try again."; }
   };
-  const inScope = () => !!ids && ids.some((u) => location.pathname.includes(u));
+  const inScope = () => /^\\/(doc|collection)\\//.test(location.pathname);
   function tick() { if (!open) fab.style.display = inScope() ? "block" : "none"; }
   function start() {
     document.body.appendChild(host);
@@ -205,10 +208,7 @@ export default {
     const url = new URL(request.url);
     const path = url.pathname;
     if (path === "/__ask/widget.js") return new Response(WIDGET, { headers: { "content-type": "application/javascript; charset=utf-8", "cache-control": "max-age=60" } });
-    if (path === "/__ask/scope" && request.method === "GET") {
-      try { const index = await scopeIndex(request.headers.get("cookie") || ""); return json({ scope: SCOPE_NAME, ids: [...index.values()].map((d) => (d.url || "").split("-").pop()).filter(Boolean) }); }
-      catch { return json({ scope: SCOPE_NAME, ids: [] }); }
-    }
+    if (path === "/__ask/scope") return json({ scope: SCOPE_NAME, ids: [] });  // old widgets; the button now shows on every doc/collection page
     if (path === "/__ask/ask" && request.method === "POST") return ask(request);
     if (path === "/__ask/vote" && request.method === "POST") {
       const r = await fetch(VOTE, { method: "POST", headers: { "content-type": "application/json" }, body: await request.text() });
