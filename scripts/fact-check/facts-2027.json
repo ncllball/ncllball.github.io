@@ -2750,7 +2750,8 @@
   "pages": [
    "CMS/Registration/registration-hub.html (Team Formation card, r68)",
    "CMS/Registration/registration-main.html (Step 2, r55)"
-  ]
+  ],
+  "coachEmail": "Families get an email with their team and coach once teams are set (that's when you find out who your coach is): mid-February (Feb 13-20) for AAA, Majors and Juniors; early to mid-March for Tee Ball through AA and Intermediate; late April for baseball Seniors."
  },
  "pitching": {
   "value": "Pitch counts follow each pitcher's league age, not division (baseball); softball counts innings.",
