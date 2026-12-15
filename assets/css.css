@@ -6876,31 +6876,38 @@ body:has(.intercom-lightweight-app) a.askncll-fab {
     a.askncll-fab { display: none; }
 }
 
-/* ── Ask NCLL placements under test (2026-12-14, hidden page 2252603) ──────
-   The shared module holds <div class="askncll-place">…</div>. These rules collapse that module's own
-   container (no red bar, no padding), move it to the top of the content area, and place:
-   .askncll-fab--left (bottom-left corner), .askncll-bar-btn (inside the next module's red title bar),
-   .askncll-strip (a strip across the top of the content). Keep only the one John picks. */
+/* ── Ask NCLL shared module (2026-12-14) ───────────────────────────────────
+   One HTML module set to "Display module on all pages" holds <div class="askncll-place">…</div>.
+   Its own box collapses to nothing (no red bar, no padding), wherever it falls in the content area.
+   .askncll-bar-btn sits inside the red title bar of the page's first module: it is placed from the top of the
+   content area (.ContentPane), so the page layout itself is untouched. It hides when the first module has no
+   red title bar (home page, Sports Connect pages). Other pieces: .askncll-bubble (bottom-right corner),
+   .askncll-fab--left, .askncll-strip (placements tried on 2252603). */
 .ContentPane:has(.askncll-place) {
-    display: flex;
-    flex-direction: column;
-}
-.DnnModule:has(.askncll-place) {
-    order: -1;
     position: relative;
-    margin: 0 !important;
-    padding: 0 !important;
 }
+.DnnModule:has(.askncll-place),
+.DnnModule:has(.askncll-place) div {
+    position: static !important;
+    transform: none !important;
+}
+.DnnModule:has(.askncll-place),
 .DnnModule:has(.askncll-place) .dfContainer,
-.DnnModule:has(.askncll-place) .dfArea {
+.DnnModule:has(.askncll-place) .dfArea,
+.DnnModule:has(.askncll-place) .DNNModuleContent,
+.DnnModule:has(.askncll-place) .Normal {
     margin: 0 !important;
     padding: 0 !important;
     background: transparent !important;
     border: 0 !important;
     box-shadow: none !important;
     min-height: 0 !important;
+    height: auto !important;
 }
 .DnnModule:has(.askncll-place) h2.head {
+    display: none !important;
+}
+.ContentPane:not(:has(> .DnnModule:first-child:not(:has(.askncll-place)) h2.head)) a.askncll-bar-btn {
     display: none !important;
 }
 a.askncll-fab.askncll-fab--left,
@@ -6913,8 +6920,8 @@ a.askncll-bar-btn:visited {
     position: absolute;
     z-index: 5;
     right: 18px;
-    /* the next module's red bar is 72px tall; its box gets 15px top padding from 769px up (skin) */
-    top: calc(100% + 36px);
+    /* the first module's red bar is 72px tall; its box gets 15px top padding from 769px up (skin) */
+    top: 36px;
     transform: translateY(-50%);
     display: inline-flex;
     align-items: center;
@@ -6931,7 +6938,11 @@ a.askncll-bar-btn:visited {
     box-shadow: 0 2px 6px rgba(0, 1, 58, 0.25);
 }
 @media (min-width: 769px) {
-    a.askncll-bar-btn { top: calc(100% + 15px + 36px); }
+    a.askncll-bar-btn { top: calc(15px + 36px); }
+}
+/* Phones: long titles fill the bar, and the corner bubble is always there, so no title-bar button. */
+@media (max-width: 600px) {
+    a.askncll-bar-btn { display: none !important; }
 }
 a.askncll-bar-btn:hover,
 a.askncll-bar-btn:focus-visible {
