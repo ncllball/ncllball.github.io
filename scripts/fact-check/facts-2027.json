@@ -677,9 +677,9 @@
      },
      "springBreak": {
       "value": "No regular games during Seattle Public Schools spring break week (April 12-16, 2027). With Friday games, the question is Fri Apr 16, the last day of the break: in 2026 that Friday's games were thinned out (the coordinator gave fields back; Maxwell's sheet shows 2 games, though Sports Connect still lists all 4).",
-      "status": "planned, not yet on the website",
+      "status": "on the website (Registration Hub Key Dates, 2026-12-14)",
       "source": "2026-27 Season Proposed Dates sheet (SPS break Apr 12-16, 2027: reduce games and practices); 2026 schedule (Fri 4/17: 2 AA games); Division Heads chat (AA coordinator gave back Friday 4/17 fields); Sports Connect schedules (data/schedules/sports-connect-2026.json + sports-connect-archived.json, pulled 2026-11-05) (2026 Fri Apr 17: 4 games listed; 2025: 4 games in break week and 5 the Saturday before)",
-      "checked": "2026-11-05"
+      "checked": "2026-12-14"
      },
      "playoffs": {
       "value": "End-of-season tournament for all 8 teams, right after the regular season, at Lower Woodland and Lower Ross. Score is kept. The format changes year to year.",
@@ -879,9 +879,9 @@
      },
      "springBreak": {
       "value": "No regular games during Seattle Public Schools spring break week (April 12-16, 2027); fields stay open for optional practices and sandlot-style play.",
-      "status": "planned, not yet on the website",
+      "status": "on the website (Registration Hub Key Dates, 2026-12-14)",
       "source": "2026-27 Season Proposed Dates sheet (SPS break Apr 12-16, 2027); 2026 schedule: no AAA games Apr 12-18, 11 practices; 2025: 1 game that week and the coordinator flagged the SPS spring break practice night; 2026 AAA coaches chat (practice coordinator: field time for sandlot-style baseball over SPS spring break; Saturday 4/18 LW time blocked); Sports Connect schedules (data/schedules/sports-connect-2026.json + sports-connect-archived.json, pulled 2026-11-05) (no AAA games in SPS break week, 2025 or 2026)",
-      "checked": "2026-11-05"
+      "checked": "2026-12-14"
      },
      "playoffs": {
       "value": "End-of-season AAA playoff bracket at Lower Woodland, starting about 10 days after the regular season (2026: May 26 to Jun 3), with a consolation side and a 3rd-place game, so every team plays at least twice.",
@@ -1075,9 +1075,9 @@
      "rulesPage": "https://www.ncllball.com/Default.aspx?tabid=2252520",
      "springBreak": {
       "value": "No regular games during Seattle Public Schools spring break week (April 12-16, 2027), and usually not the Saturday before. Fields stay open, so some coaches hold optional practices.",
-      "status": "planned, not yet on the website",
+      "status": "on the website (Registration Hub Key Dates, 2026-12-14)",
       "source": "2026-27 Season Proposed Dates sheet (SPS break Apr 12-16, 2027: 'reduce game and practice schedules and permits'); 2026 practice: no games Apr 13-16 in the 2026 60 ft schedule, Apr 11 dropped and made up Apr 18 (Majors coaches chat); 2025 games stayed on and were moved one by one. John OK'd the wording 2026-11-05.",
-      "checked": "2026-11-05"
+      "checked": "2026-12-14"
      },
      "conflicts": [],
      "preseason": {
@@ -1325,6 +1325,12 @@
       },
       "source": "LL Rule 1.04; D8 Intermediate supplement §3; Outline › Programs › Division Rules (B1/B2)",
       "checked": "2026-11-11"
+     },
+     "springBreak": {
+      "value": "No regular games during Seattle Public Schools spring break week (April 12-16, 2027).",
+      "source": "John (Registrar), Ops Board chat 2026-12-14: softball and the older baseball divisions follow AA-Majors baseball, no games during SPS spring break",
+      "status": "on the website (Registration Hub Key Dates, 2026-12-14)",
+      "checked": "2026-12-14"
      }
     },
     {
@@ -1494,6 +1500,12 @@
       },
       "source": "LL Rules 1.04, 1.07; D8 Junior supplement §3; Outline › Programs › Division Rules (B1/B2)",
       "checked": "2026-11-11"
+     },
+     "springBreak": {
+      "value": "No regular games during Seattle Public Schools spring break week (April 12-16, 2027).",
+      "source": "John (Registrar), Ops Board chat 2026-12-14: softball and the older baseball divisions follow AA-Majors baseball, no games during SPS spring break",
+      "status": "on the website (Registration Hub Key Dates, 2026-12-14)",
+      "checked": "2026-12-14"
      }
     },
     {
@@ -1628,6 +1640,12 @@
       },
       "source": "LL Rule 1.04; D8 Senior supplement §3; Outline › Programs › Division Rules (B1/B2)",
       "checked": "2026-11-11"
+     },
+     "springBreak": {
+      "value": "No regular games during Seattle Public Schools spring break week (April 12-16, 2027).",
+      "source": "John (Registrar), Ops Board chat 2026-12-14: softball and the older baseball divisions follow AA-Majors baseball, no games during SPS spring break",
+      "status": "on the website (Registration Hub Key Dates, 2026-12-14)",
+      "checked": "2026-12-14"
      }
     }
    ]
@@ -1774,6 +1792,12 @@
       },
       "source": "LL Rules 1.04, 1.07; Outline › Programs › Division Rules (B1/B2)",
       "checked": "2026-11-11"
+     },
+     "springBreak": {
+      "value": "No regular games during Seattle Public Schools spring break week (April 12-16, 2027).",
+      "source": "John (Registrar), Ops Board chat 2026-12-14: softball and the older baseball divisions follow AA-Majors baseball, no games during SPS spring break",
+      "status": "on the website (Registration Hub Key Dates, 2026-12-14)",
+      "checked": "2026-12-14"
      }
     },
     {
@@ -1912,6 +1936,12 @@
       },
       "source": "LL Rules 1.04, 1.07; Outline › Programs › Division Rules (B1/B2)",
       "checked": "2026-11-11"
+     },
+     "springBreak": {
+      "value": "No regular games during Seattle Public Schools spring break week (April 12-16, 2027).",
+      "source": "John (Registrar), Ops Board chat 2026-12-14: softball and the older baseball divisions follow AA-Majors baseball, no games during SPS spring break",
+      "status": "on the website (Registration Hub Key Dates, 2026-12-14)",
+      "checked": "2026-12-14"
      }
     },
     {
@@ -2066,6 +2096,12 @@
       },
       "source": "LL Rules 1.04, 1.07; Outline › Programs › Division Rules (B1/B2)",
       "checked": "2026-11-11"
+     },
+     "springBreak": {
+      "value": "No regular games during Seattle Public Schools spring break week (April 12-16, 2027).",
+      "source": "John (Registrar), Ops Board chat 2026-12-14: softball and the older baseball divisions follow AA-Majors baseball, no games during SPS spring break",
+      "status": "on the website (Registration Hub Key Dates, 2026-12-14)",
+      "checked": "2026-12-14"
      }
     },
     {
@@ -2225,6 +2261,12 @@
       },
       "source": "LL Rules 1.04, 1.07; Outline › Programs › Division Rules (B1/B2)",
       "checked": "2026-11-11"
+     },
+     "springBreak": {
+      "value": "No regular games during Seattle Public Schools spring break week (April 12-16, 2027).",
+      "source": "John (Registrar), Ops Board chat 2026-12-14: softball and the older baseball divisions follow AA-Majors baseball, no games during SPS spring break",
+      "status": "on the website (Registration Hub Key Dates, 2026-12-14)",
+      "checked": "2026-12-14"
      }
     },
     {
@@ -2382,6 +2424,12 @@
       },
       "source": "LL Rules 1.04, 1.07; Outline › Programs › Division Rules (B1/B2)",
       "checked": "2026-11-11"
+     },
+     "springBreak": {
+      "value": "No regular games during Seattle Public Schools spring break week (April 12-16, 2027).",
+      "source": "John (Registrar), Ops Board chat 2026-12-14: softball and the older baseball divisions follow AA-Majors baseball, no games during SPS spring break",
+      "status": "on the website (Registration Hub Key Dates, 2026-12-14)",
+      "checked": "2026-12-14"
      }
     },
     {
@@ -2464,6 +2512,12 @@
       },
       "source": "LL Rules 1.04, 1.07; Outline › Programs › Division Rules (B1/B2)",
       "checked": "2026-11-11"
+     },
+     "springBreak": {
+      "value": "No regular games during Seattle Public Schools spring break week (April 12-16, 2027).",
+      "source": "John (Registrar), Ops Board chat 2026-12-14: softball and the older baseball divisions follow AA-Majors baseball, no games during SPS spring break",
+      "status": "on the website (Registration Hub Key Dates, 2026-12-14)",
+      "checked": "2026-12-14"
      }
     }
    ]
@@ -2478,6 +2532,24 @@
    "value": "Administratively, the season resets each September. Winter training (e.g. Winterball27) is part of the next spring season, so a volunteer background check or a player's medical release done for winter training covers spring too. A check from the previous spring does not carry over.",
    "source": "John (registrar), 2026-11-16, reply to a returning volunteer; Volunteer Hub r19 Background Check step 3; Parents Hub r35 Medical Release",
    "checked": "2026-11-16"
+  },
+  "volunteerRequirement": {
+   "value": "There is no required volunteer shift and no volunteer fee or buy-out. Volunteering is strongly encouraged; the league runs on families who pitch in.",
+   "source": "John (Registrar), Ops Board chat 2026-12-14",
+   "checked": "2026-12-14",
+   "onSite": "Volunteer Hub intro and Parents Hub Volunteering panel (2026-12-14)"
+  },
+  "coachAnnouncement": {
+   "value": "Families get an email with their team and coach once teams are set: mid-February for AAA, Majors and Juniors; early to mid-March for Tee Ball through AA and Intermediate; late April for baseball Seniors.",
+   "source": "Sports Connect registration confirmation email (coach assignment emails mid-February for AAA and up, March for younger) + per-division teamAssignment dates in this file",
+   "checked": "2026-12-14",
+   "onSite": "Registration Hub Team Formation + Key Dates (2026-12-14)"
+  },
+  "homeschool": {
+   "value": "Homeschooled players qualify by residence: Little League's school-attendance route excludes home schools, cyber schools and similar.",
+   "source": "2026 Little League Baseball and Softball Rulebooks, Residency and School Attendance Eligibility Requirements, II(A) note",
+   "checked": "2026-12-14",
+   "onSite": "Registration Hub Eligibility card, School Enrollment panel (2026-12-14)"
   }
  },
  "dates": {
