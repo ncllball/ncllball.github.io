@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-RWR33H14KS"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-RWR33H14KS");</script>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>NCLL League Age and Division Finder</title>
+<link href="https://d1nzp0zz3zqzdw.cloudfront.net/css.css" rel="stylesheet" type="text/css" />
+<!--
+  NCLL league age and division finder. Reads each division's birth-date range from the facts file
+  (scripts/fact-check/facts-2027.json), the league's master for divisions and ages, so it never needs its own copy.
+  SEASON ROLLOVER: change FACTS_FILE and SEASON below to the new year when the next facts file exists.
+  Public rules only: never add placement exceptions here (they're staff-only, on the wiki's placement framework).
+-->
+<style>
+  .lage { max-width: 560px; margin: 0 auto; padding: 16px; font-family: var(--font_ui, system-ui, sans-serif); color: #1d2433; }
+  .lage h1 { font-size: 1.5rem; margin: 0 0 4px; }
+  .lage .sub { color: #555; margin: 0 0 16px; }
+  .lage form { display: grid; gap: 12px; background: #f6f7f9; border-radius: 10px; padding: 14px; }
+  .lage label { font-weight: 600; display: block; margin-bottom: 4px; }
+  .lage input[type=date] { font-size: 1.1rem; padding: 8px; width: 100%; box-sizing: border-box; }
+  .lage .sports { display: flex; gap: 14px; flex-wrap: wrap; }
+  .lage .sports label { font-weight: 400; display: inline-flex; gap: 6px; align-items: center; margin: 0; }
+  .lage .result { margin-top: 16px; }
+  .lage .sport { border: 1px solid #dde1e7; border-radius: 10px; padding: 12px 14px; margin-bottom: 12px; }
+  .lage .sport h2 { font-size: 1.15rem; margin: 0 0 6px; }
+  .lage .la { font-size: 1.05rem; margin: 0 0 8px; }
+  .lage .div { font-weight: 700; }
+  .lage ul { margin: 6px 0 0; padding-left: 20px; }
+  .lage .note { color: #555; font-size: .92rem; margin: 8px 0 0; }
+  .lage .err { color: #b00020; }
+  .lage .foot { color: #666; font-size: .85rem; margin-top: 18px; }
+</style>
+</head>
+<body>
+<main class="lage" id="content" role="main">
+  <h1>League Age and Division Finder</h1>
+  <p class="sub">Enter a player's birth date to see their league age and which NCLL divisions they fit for the <span id="season">2027</span> season.</p>
+
+  <form id="f" onsubmit="return false">
+    <div>
+      <label for="dob">Birth date</label>
+      <input type="date" id="dob" required />
+    </div>
+    <div>
+      <label>Sport</label>
+      <div class="sports">
+        <label><input type="radio" name="sport" value="both" checked /> Both</label>
+        <label><input type="radio" name="sport" value="baseball" /> Baseball</label>
+        <label><input type="radio" name="sport" value="softball" /> Softball</label>
+      </div>
+    </div>
+  </form>
+
+  <div class="result" id="out" aria-live="polite"></div>
+
+  <p class="foot">League age is a player's age on a set date, not their age today. Baseball: age on August 31 of the season year. Softball: age on December 31 of the year before. Divisions come from NCLL's registration data; the <a class="ncll" href="https://www.ncllball.com/Default.aspx?tabid=2244720">Registration Guide</a> has the notes for each division, and Little League's <a class="ncll" href="https://apps.littleleague.org/dc/v2/LeagueAgeCalculator">League Age Calculator</a> gives the same league age.</p>
+</main>
+<script>
+(() => {
+  const FACTS_FILE = "../../scripts/fact-check/facts-2027.json";
+  const SEASON = 2027;
+  document.getElementById("season").textContent = SEASON;
+
+  // Division names: division first (NCLL Naming Conventions); Tee Ball and Kindy stand alone.
+  const fullName = (sport, label) => (/^(Tee Ball|Kindy)$/.test(label) ? label : label + (sport === "baseball" ? " Baseball" : " Softball"));
+  const ageOn = (dob, y, m, d) => { let a = y - dob.y; if (m < dob.m || (m === dob.m && d < dob.d)) a--; return a; };
+  const iso = (o) => `${o.y}-${String(o.m).padStart(2, "0")}-${String(o.d).padStart(2, "0")}`;
+  const val = (x) => (x && typeof x === "object" && "value" in x ? x.value : x);
+
+  let facts = null;
+  const out = document.getElementById("out");
+  fetch(FACTS_FILE).then((r) => r.json()).then((j) => { facts = j; render(); })
+    .catch(() => { out.innerHTML = '<p class="err">Couldn\'t load the division data. Use the Registration Guide instead.</p>'; });
+
+  function sportBlock(sport, dob) {
+    const la = sport === "baseball" ? ageOn(dob, SEASON, 8, 31) : ageOn(dob, SEASON - 1, 12, 31);
+    const rule = sport === "baseball" ? `age on Aug 31, ${SEASON}` : `age on Dec 31, ${SEASON - 1}`;
+    const key = iso(dob);
+    const divs = (facts.programs[sport].divisions || []).filter((d) => {
+      const b = val(d.born); return b && b.from <= key && key <= b.to;
+    });
+    let html = `<div class="sport"><h2>${sport === "baseball" ? "Baseball" : "Softball"}</h2>`;
+    html += `<p class="la">League age <strong>${la}</strong> <span class="note">(${rule})</span></p>`;
+    if (divs.length) {
+      html += divs.length > 1 ? "<p>Fits these divisions (they overlap at this age):</p><ul>" : "<p>Fits:</p><ul>";
+      html += divs.map((d) => `<li><span class="div">${fullName(sport, d.label)}</span> (league age ${val(d.leagueAge)})</li>`).join("");
+      html += "</ul>";
+      if (divs.length > 1) html += '<p class="note">Which one depends on the division rules, assessments or experience: see the Registration Guide notes, or ask the Registrar.</p>';
+    } else {
+      const all = facts.programs[sport].divisions.map((d) => val(d.born)).filter(Boolean);
+      const youngest = all.reduce((a, b) => (b.to > a.to ? b : a));
+      if (key > youngest.to) html += `<p>Too young for NCLL ${sport} this season.${sport === "baseball" ? " Tee Ball starts at league age 5." : " Softball starts in A Softball, league age 6."}</p>`;
+      else html += `<p>Too old for NCLL ${sport} divisions this season.</p>`;
+    }
+    return html + "</div>";
+  }
+
+  function render() {
+    if (!facts) return;
+    const v = document.getElementById("dob").value;
+    if (!v) { out.innerHTML = ""; return; }
+    const [y, m, d] = v.split("-").map(Number);
+    const dob = { y, m, d };
+    const sport = document.querySelector("input[name=sport]:checked").value;
+    const sports = sport === "both" ? ["baseball", "softball"] : [sport];
+    out.innerHTML = sports.map((s) => sportBlock(s, dob)).join("") +
+      (sport === "both" ? '<p class="note">Baseball is open to boys and girls; softball divisions are for girls.</p>' : "");
+  }
+  document.getElementById("f").addEventListener("input", render);
+  document.getElementById("f").addEventListener("change", render);
+})();
+</script>
+</body>
+</html>
