@@ -3751,6 +3751,11 @@ p.flush-bottom:last-child {
     color: #111;
     margin-left: 0px;
     border: 1px solid transparent;
+    /* same width for every status (Planning, Open, On hold, Closed) */
+    display: inline-block;
+    box-sizing: border-box;
+    min-width: 6.5em;
+    text-align: center;
 }
 
 .status-open {
