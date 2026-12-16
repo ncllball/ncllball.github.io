@@ -51,7 +51,7 @@ const EMBED = `(() => {
         + '<div style="display:flex;align-items:center;gap:8px;padding:10px 14px;background:#0a2240;color:#fff"><strong class="t" style="flex:1;font-size:15px"></strong>'
         + '<a class="o" target="_blank" rel="noopener" style="color:#fff;text-decoration:underline;font-size:13px">Open in new tab</a>'
         + '<button class="x" aria-label="Close" style="background:none;border:0;color:#fff;font-size:22px;line-height:1;cursor:pointer;padding:0 4px">&times;</button></div>'
-        + '<iframe title="NCLL tool" style="flex:1;border:0;width:100%"></iframe></div>';
+        + '<iframe title="NCLL tool" allow="clipboard-write" style="flex:1;border:0;width:100%"></iframe></div>';  // clipboard-write: tools' Copy buttons (bracket generator)
       document.body.appendChild(wrap);
       wrap.querySelector(".x").addEventListener("click", close);
       wrap.addEventListener("click", (e) => { if (e.target === wrap) close(); });
@@ -82,7 +82,7 @@ export default {
 		return new HTMLRewriter()
 			// The "Ask the wiki" button (cloudflare/wiki-ask, route /__ask/*). It shows only on pages in its scope
 			// (Photo Day test, 2026-12-14). Remove this script line to turn the button off everywhere.
-			.on("head", { element(el) { el.append(`<style id="ncll-wiki-style">${CSS}</style><script src="/__ask/widget.js?v=4" defer></script><script src="/__ncll/embed.js?v=1" defer></script>`, { html: true }); } })
+			.on("head", { element(el) { el.append(`<style id="ncll-wiki-style">${CSS}</style><script src="/__ask/widget.js?v=4" defer></script><script src="/__ncll/embed.js?v=2" defer></script>`, { html: true }); } })
 			.transform(response);
 	},
 };
