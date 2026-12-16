@@ -83,7 +83,7 @@
   <p class="hint" id="byes"></p>
   <div id="games"></div>
   <p><button class="btn" id="copy" type="button">Copy games for Google Sheets</button> <span class="hint" id="copied"></span></p>
-  <p class="hint">Paste into your coaches sheet's Playoff Bracket tab, cell A2. Then fill in each game's date, time and field, and book fields with time to spare for extra innings.</p>
+  <p class="hint">Paste into your coaches sheet's Playoff Bracket tab, cell A2 (it fills Game, Round and Matchup). The sheet then shows each game's teams and home team, and a Winner dropdown; as you pick winners, the later rounds fill in. Add each game's date, time and field, and book fields with time to spare for extra innings.</p>
 
   <p class="foot">Higher seed is home. Win percentage = wins ÷ games played. Runs-allowed ratio = runs allowed ÷ defensive half-innings played, lowest wins. Your entries stay in this browser only. How divisions run playoffs: wiki › Roles › Division Coordinator.</p>
 </main>
@@ -237,8 +237,8 @@
     const home = (g) => (g.a.kind === "seed" && g.b.kind === "seed" ? seedName(Math.min(g.a.s, g.b.s)) : "Higher seed");
     $("games").innerHTML = groups.map((gr) => `<div class="round"><h3>${esc(gr.round)}</h3>` + gr.items.map((g) =>
       `<div class="game"><span class="gno">Game ${g.no}:</span> ${esc(desc(g.a))} v ${esc(desc(g.b))} <span class="home">(home: ${esc(home(g))})</span></div>`).join("") + "</div>").join("");
-    const rows = [["Game", "Round", "Matchup", "Home", "Date", "Time", "Field", "Winner"]].concat(
-      games.map((g) => [g.no, g.round, `${desc(g.a)} v ${desc(g.b)}`, home(g), "", "", "", ""]));
+    // Game, Round, Matchup only: the coaches sheet's Playoff Bracket tab works out teams, home team and the winner dropdowns itself
+    const rows = [["Game", "Round", "Matchup"]].concat(games.map((g) => [g.no, g.round, `${desc(g.a)} v ${desc(g.b)}`]));
     lastTSV = rows.map((r) => r.join("\t")).join("\n");
     save();
   }
