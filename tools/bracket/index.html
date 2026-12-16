@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-RWR33H14KS"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-RWR33H14KS");</script>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>NCLL Playoff Bracket Generator</title>
+<link href="https://d1nzp0zz3zqzdw.cloudfront.net/css.css" rel="stylesheet" type="text/css" />
+<!--
+  NCLL playoff bracket generator, for division coordinators (linked from the wiki's Division Coordinator page;
+  wiki links to ncllball.github.io/tools/ open in a panel). Each division sets its own seeding and tiebreakers:
+  this page only applies the choices the coordinator makes here. Nothing is saved anywhere but this browser.
+  Format (from AAA 2026): byes to the top seeds; higher seed is home; the consolation bracket takes each
+  game's loser so every team plays at least twice; with 8 teams it matches the 2026 AAA bracket exactly.
+-->
+<style>
+  .brk { max-width: 760px; margin: 0 auto; padding: 16px; font-family: var(--font_ui, system-ui, sans-serif); color: #1d2433; }
+  .brk h1 { font-size: 1.5rem; margin: 0 0 4px; }
+  .brk h2 { font-size: 1.15rem; margin: 22px 0 8px; }
+  .brk .sub { color: #555; margin: 0 0 14px; }
+  .brk .box { background: #f6f7f9; border-radius: 10px; padding: 14px; display: grid; gap: 12px; }
+  .brk label { font-weight: 600; }
+  .brk .row { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; }
+  .brk .row label { font-weight: 400; display: inline-flex; gap: 6px; align-items: center; }
+  .brk select, .brk input[type=text], .brk input[type=number] { font-size: 1rem; padding: 6px; box-sizing: border-box; }
+  .brk table { border-collapse: collapse; width: 100%; font-size: .95rem; }
+  .brk th { background: #00013a; color: #fff; font-weight: 400; text-align: left; padding: 6px; }
+  .brk td { padding: 4px 6px; border-bottom: 1px solid #e2e5ea; vertical-align: top; }
+  .brk tbody tr:nth-child(even) td { background: #eef1f6; }
+  .brk td input[type=text] { width: 100%; }
+  .brk td input[type=number] { width: 4.2em; }
+  .brk .num { text-align: center; }
+  .brk .flag { background: #fffbe6; border: 1px solid #ecdfa6; border-radius: 8px; padding: 8px 10px; margin: 6px 0; }
+  .brk .flag select { font-size: .95rem; }
+  .brk .seed button { border: 1px solid #c1c8d6; background: #fff; border-radius: 4px; padding: 0 6px; cursor: pointer; }
+  .brk .round { border: 1px solid #dde1e7; border-radius: 10px; padding: 10px 12px; margin-bottom: 10px; }
+  .brk .round h3 { font-size: 1rem; margin: 0 0 6px; }
+  .brk .game { margin: 4px 0; }
+  .brk .gno { font-weight: 700; }
+  .brk .home { color: #555; font-size: .9rem; }
+  .brk .hint { color: #555; font-size: .92rem; }
+  .brk .btn { background: #00013a; color: #fff; border: 0; border-radius: 6px; padding: 8px 14px; font-size: 1rem; cursor: pointer; }
+  .brk .btn.light { background: #fff; color: #00013a; border: 1px solid #00013a; }
+  .brk .foot { color: #666; font-size: .85rem; margin-top: 18px; }
+  .brk .hide { display: none; }
+</style>
+</head>
+<body>
+<main class="brk" id="content" role="main">
+  <h1>Playoff Bracket Generator</h1>
+  <p class="sub">Seed your division from the standings using your division's own tiebreakers, then get every playoff game, ready to paste into your coaches sheet.</p>
+
+  <div class="box" id="setup">
+    <div class="row">
+      <label>Teams <select id="n"></select></label>
+      <label><input type="checkbox" id="direct" /> I already have the seeds (skip the standings)</label>
+    </div>
+    <div class="row">
+      <label><input type="checkbox" id="cons" checked /> Consolation bracket (every team plays at least twice)</label>
+      <label><input type="checkbox" id="third" checked /> 3rd-place game</label>
+    </div>
+    <div class="row" id="tbrow">
+      <span><strong>Tiebreakers, in order</strong> (after win percentage):</span>
+      <select id="tb1"></select><select id="tb2"></select><select id="tb3"></select>
+      <label><input type="checkbox" id="halftie" checked /> A tied game counts as half a win</label>
+    </div>
+  </div>
+
+  <h2 id="tabletitle">Standings</h2>
+  <p class="hint" id="tablenote">League games only, or whatever your division decided counts. Runs allowed and defensive half-innings are only needed for the runs-allowed tiebreakers.</p>
+  <table>
+    <thead id="thead"></thead>
+    <tbody id="tbody"></tbody>
+  </table>
+
+  <h2>Seeds</h2>
+  <div id="flags"></div>
+  <table class="seed"><tbody id="seeds"></tbody></table>
+  <p class="hint">Use ▲ ▼ to settle a coin flip or a tie your division's rule decides. <button class="btn light" id="rerank" type="button">Re-seed from the standings</button></p>
+
+  <h2>Games</h2>
+  <p class="hint" id="byes"></p>
+  <div id="games"></div>
+  <p><button class="btn" id="copy" type="button">Copy games for Google Sheets</button> <span class="hint" id="copied"></span></p>
+  <p class="hint">Paste into your coaches sheet's Playoff Bracket tab, cell A2. Then fill in each game's date, time and field, and book fields with time to spare for extra innings.</p>
+
+  <p class="foot">Higher seed is home. Win percentage = wins ÷ games played. Runs-allowed ratio = runs allowed ÷ defensive half-innings played, lowest wins. Your entries stay in this browser only. How divisions run playoffs: wiki › Roles › Division Coordinator.</p>
+</main>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const TB = [["h2h", "Head-to-head"], ["raratio", "Runs-allowed ratio"], ["ratotal", "Runs allowed (total)"], ["coin", "Coin flip"], ["none", "(none)"]];
+  const KEY = "ncll-bracket-v1";
+  let st = JSON.parse(localStorage.getItem(KEY) || "null") || {
+    n: 8, direct: false, cons: true, third: true, halftie: true, tb: ["h2h", "raratio", "coin"], teams: [], h2h: {}, manual: null,
+  };
+  const save = () => localStorage.setItem(KEY, JSON.stringify(st));
+
+  // ---------- setup controls ----------
+  for (let i = 4; i <= 12; i++) $("n").add(new Option(i, i));
+  ["tb1", "tb2", "tb3"].forEach((id, i) => { TB.forEach(([v, t]) => $(id).add(new Option(t, v))); $(id).value = st.tb[i] || "none"; });
+  $("n").value = st.n; $("direct").checked = st.direct; $("cons").checked = st.cons; $("third").checked = st.third; $("halftie").checked = st.halftie;
+
+  function ensureTeams() {
+    // keep entries past the current count, so changing the number of teams doesn't lose names
+    while (st.teams.length < st.n) st.teams.push({ name: "", w: "", l: "", t: "", ra: "", inn: "" });
+  }
+  const teams = () => st.teams.slice(0, st.n);
+  const label = (t, i) => (t.name || "").trim() || `Team ${i + 1}`;
+
+  function drawTable() {
+    ensureTeams();
+    const d = st.direct;
+    $("tabletitle").textContent = d ? "Seeds, best first" : "Standings";
+    $("tablenote").classList.toggle("hide", d);
+    $("tbrow").classList.toggle("hide", d);
+    $("thead").innerHTML = d ? "<tr><th>Seed</th><th>Team</th></tr>"
+      : "<tr><th>Team</th><th>W</th><th>L</th><th>T</th><th>Runs allowed</th><th>Def. half-inn.</th></tr>";
+    $("tbody").innerHTML = teams().map((t, i) => d
+      ? `<tr><td class="num">${i + 1}</td><td><input type="text" data-i="${i}" data-k="name" value="${esc(t.name)}" placeholder="Team ${i + 1}"></td></tr>`
+      : `<tr><td><input type="text" data-i="${i}" data-k="name" value="${esc(t.name)}" placeholder="Team ${i + 1}"></td>` +
+        ["w", "l", "t", "ra", "inn"].map((k) => `<td><input type="number" min="0" data-i="${i}" data-k="${k}" value="${esc(t[k])}"></td>`).join("") + "</tr>").join("");
+  }
+
+  // ---------- seeding ----------
+  const num = (v) => (v === "" || v == null ? null : Number(v));
+  function pct(t) {
+    const w = num(t.w) || 0, l = num(t.l) || 0, ti = num(t.t) || 0, gp = w + l + ti;
+    return gp ? (w + (st.halftie ? ti / 2 : 0)) / gp : 0;
+  }
+  function seedOrder() {
+    const flags = [];
+    const idx = teams().map((_, i) => i);
+    if (st.direct) return { order: idx, flags };
+    const steps = st.tb.filter((x) => x && x !== "none");
+    const groupBy = (arr, f) => { // stable groups by value, best first
+      const vals = arr.map((i) => ({ i, v: f(i) }));
+      vals.sort((a, b) => b.v - a.v || a.i - b.i);
+      const out = []; for (const x of vals) { const g = out[out.length - 1]; if (g && Math.abs(g.v - x.v) < 1e-9) g.items.push(x.i); else out.push({ v: x.v, items: [x.i] }); }
+      return out.map((g) => g.items);
+    };
+    const names = (g) => g.map((i) => label(st.teams[i], i)).join(", ");
+    function resolve(group, s) {
+      if (group.length < 2) return group;
+      if (s >= steps.length) { flags.push({ g: group, msg: `Still tied after your tiebreakers: ${esc(names(group))}. Settle it and use ▲ ▼.` }); return group; }
+      const k = steps[s];
+      if (k === "h2h") {
+        if (group.length === 2) {
+          const [a, b] = group, key = [label(st.teams[a], a), label(st.teams[b], b)].sort().join("|");
+          const ans = st.h2h[key];
+          const opts = [["", "Who won head-to-head?"], [label(st.teams[a], a), label(st.teams[a], a)], [label(st.teams[b], b), label(st.teams[b], b)], ["even", "Even (go to the next tiebreaker)"]];
+          flags.push({ g: group, msg: `Tied on win percentage: ${esc(names(group))}. Head-to-head: <select data-h2h="${esc(key)}">${opts.map(([v, t]) => `<option value="${esc(v)}"${ans === v ? " selected" : ""}>${esc(t)}</option>`).join("")}</select>` });
+          if (ans && ans !== "even") return ans === label(st.teams[a], a) ? [a, b] : [b, a];
+          if (!ans) return group; // answer this first; later tiebreakers only if it's even
+          return resolve(group, s + 1); // even: keep the question visible so it can be changed
+        }
+        flags.push({ g: group, msg: `${group.length} teams tied on win percentage: ${esc(names(group))}. Head-to-head with three or more teams follows your division's rule; the order below uses your next tiebreaker until you change it with ▲ ▼.` });
+        return resolve(group, s + 1);
+      }
+      if (k === "raratio" || k === "ratotal") {
+        const missing = group.filter((i) => num(st.teams[i].ra) == null || (k === "raratio" && !num(st.teams[i].inn)));
+        if (missing.length) { flags.push({ g: group, msg: `Runs allowed${k === "raratio" ? " and defensive half-innings" : ""} missing for ${esc(names(missing))}: needed to break the tie between ${esc(names(group))}.` }); return group; }
+        const f = (i) => -(k === "raratio" ? num(st.teams[i].ra) / num(st.teams[i].inn) : num(st.teams[i].ra)); // lower is better
+        return groupBy(group, f).flatMap((g) => resolve(g, s + 1));
+      }
+      if (k === "coin") { flags.push({ g: group, msg: `Coin flip needed: ${esc(names(group))}. Flip, then set the order with ▲ ▼.` }); return group; }
+      return resolve(group, s + 1);
+    }
+    const order = groupBy(idx, (i) => pct(st.teams[i])).flatMap((g) => resolve(g, 0));
+    return { order, flags };
+  }
+
+  // ---------- bracket ----------
+  function slotOrder(P) { let o = [1]; while (o.length < P) { const m = o.length * 2; o = o.flatMap((s) => [s, m + 1 - s]); } return o; }
+  function build(n, seedName) {
+    const P = n <= 4 ? 4 : n <= 8 ? 8 : 16, L = Math.log2(P);
+    const main = [], cons = [];
+    const roundName = (lv) => (lv === L ? "Championship" : lv === L - 1 ? "Semifinal" : `Round ${lv}`);
+    const seedP = (s) => ({ kind: "seed", s });
+    let level = slotOrder(P).map((s) => (s <= n ? { leaf: true, p: seedP(s), best: s } : null));
+    const top = [];
+    for (let lv = 1; lv <= L; lv++) {
+      const next = [];
+      for (let i = 0; i < level.length; i += 2) {
+        const a = level[i], b = level[i + 1];
+        if (!a || !b) { next.push(a || b); continue; }
+        const g = { lv, round: roundName(lv), a: a.leaf ? a.p : { kind: "W", g: a.g }, b: b.leaf ? b.p : { kind: "W", g: b.g }, ca: a, cb: b, best: Math.min(a.best, b.best) };
+        main.push(g); next.push({ leaf: false, g, best: g.best });
+      }
+      level = next;
+    }
+    const final = main.find((g) => g.lv === L);
+    // consolation: survivor of each subtree meets the loser of the game above it
+    const match = (p, q, lv, sub, best) => { if (!p) return q; if (!q) return p; const g = { lv, sub, best, round: "Consolation", a: p, b: q }; cons.push(g); return { kind: "W", g }; };
+    function C(node) {
+      if (!node || node.leaf) return null;
+      const g = node.g, x = match(C(g.ca), C(g.cb), g.lv, 0, g.best);
+      return match(x, { kind: "L", g }, g.lv, 1, g.best);
+    }
+    let third = null;
+    if (final) {
+      const sa = final.ca, sb = final.cb;
+      if (st.cons) {
+        const pa = C(sa), pb = C(sb);
+        if (st.third && pa && pb) third = { round: "3rd place", a: pa, b: pb };
+      } else if (st.third && sa && !sa.leaf && sb && !sb.leaf) third = { round: "3rd place", a: { kind: "L", g: sa.g }, b: { kind: "L", g: sb.g } };
+    }
+    // numbered round by round, best seed first (with 8 teams: G1 1v8, G2 2v7, G3 3v6, G4 4v5, as in 2026)
+    const byBest = (x, y) => x.lv - y.lv || (x.sub || 0) - (y.sub || 0) || x.best - y.best;
+    const games = [...main.filter((g) => g !== final).sort(byBest), ...cons.sort(byBest), ...(third ? [third] : []), ...(final ? [final] : [])];
+    games.forEach((g, i) => (g.no = i + 1));
+    const cl = [...new Set(cons.map((g) => g.lv * 2 + g.sub))].sort((a, b) => a - b);
+    if (cl.length > 1) cons.forEach((g) => (g.round = `Consolation ${cl.indexOf(g.lv * 2 + g.sub) + 1}`));
+    const desc = (p) => (p.kind === "seed" ? `${p.s}. ${seedName(p.s)}` : `${p.kind === "W" ? "Winner" : "Loser"} G${p.g.no}`);
+    const byes = [];
+    for (let s = 1; s <= n; s++) if (!main.some((g) => g.lv === 1 && ((g.a.kind === "seed" && g.a.s === s) || (g.b.kind === "seed" && g.b.s === s)))) byes.push(s);
+    return { games, desc, byes: P > n ? byes : [] };
+  }
+
+  // ---------- render ----------
+  let lastTSV = "";
+  function render() {
+    ensureTeams();
+    const { order: auto, flags } = seedOrder();
+    let order = auto;
+    if (st.manual && st.manual.length === auto.length && auto.every((i) => st.manual.includes(i))) order = st.manual;
+    $("flags").innerHTML = st.direct ? "" : flags.map((f) => `<div class="flag">${f.msg}</div>`).join("");
+    $("seeds").innerHTML = order.map((i, k) => `<tr><td class="num">${k + 1}</td><td>${esc(label(st.teams[i], i))}</td>` +
+      `<td><button type="button" data-up="${k}" ${k ? "" : "disabled"}>▲</button> <button type="button" data-dn="${k}" ${k < order.length - 1 ? "" : "disabled"}>▼</button></td></tr>`).join("");
+    const seedName = (s) => label(st.teams[order[s - 1]], order[s - 1]);
+    const { games, desc, byes } = build(st.n, seedName);
+    $("byes").textContent = byes.length ? `Bye to round 2: seed${byes.length > 1 ? "s" : ""} ${byes.join(", ")}.` : "";
+    const groups = [];
+    for (const g of games) { const last = groups[groups.length - 1]; if (last && last.round === g.round) last.items.push(g); else groups.push({ round: g.round, lv: g.lv, items: [g] }); }
+    const home = (g) => (g.a.kind === "seed" && g.b.kind === "seed" ? seedName(Math.min(g.a.s, g.b.s)) : "Higher seed");
+    $("games").innerHTML = groups.map((gr) => `<div class="round"><h3>${esc(gr.round)}</h3>` + gr.items.map((g) =>
+      `<div class="game"><span class="gno">Game ${g.no}:</span> ${esc(desc(g.a))} v ${esc(desc(g.b))} <span class="home">(home: ${esc(home(g))})</span></div>`).join("") + "</div>").join("");
+    const rows = [["Game", "Round", "Matchup", "Home", "Date", "Time", "Field", "Winner"]].concat(
+      games.map((g) => [g.no, g.round, `${desc(g.a)} v ${desc(g.b)}`, home(g), "", "", "", ""]));
+    lastTSV = rows.map((r) => r.join("\t")).join("\n");
+    save();
+  }
+
+  // ---------- events ----------
+  $("setup").addEventListener("change", () => {
+    st.n = Number($("n").value); st.direct = $("direct").checked; st.cons = $("cons").checked; st.third = $("third").checked;
+    st.halftie = $("halftie").checked; st.tb = ["tb1", "tb2", "tb3"].map((id) => $(id).value); st.manual = null;
+    drawTable(); render();
+  });
+  $("tbody").addEventListener("input", (e) => {
+    const el = e.target; if (!el.dataset.k) return;
+    st.teams[Number(el.dataset.i)][el.dataset.k] = el.value; st.manual = null; render();
+  });
+  $("flags").addEventListener("change", (e) => { const k = e.target.dataset.h2h; if (k) { st.h2h[k] = e.target.value; st.manual = null; render(); } });
+  $("seeds").addEventListener("click", (e) => {
+    const up = e.target.dataset.up, dn = e.target.dataset.dn; if (up == null && dn == null) return;
+    const cur = (st.manual && st.manual.length === st.n) ? st.manual.slice() : seedOrder().order.slice();
+    const k = Number(up != null ? up : dn), j = up != null ? k - 1 : k + 1;
+    [cur[k], cur[j]] = [cur[j], cur[k]]; st.manual = cur; render();
+  });
+  $("rerank").addEventListener("click", () => { st.manual = null; render(); });
+  $("copy").addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(lastTSV); $("copied").textContent = "Copied. Paste into cell A2 of the Playoff Bracket tab."; }
+    catch { const t = document.createElement("textarea"); t.value = lastTSV; document.body.appendChild(t); t.select(); document.execCommand("copy"); t.remove(); $("copied").textContent = "Copied."; }
+  });
+
+  drawTable(); render();
+})();
+</script>
+</body>
+</html>
