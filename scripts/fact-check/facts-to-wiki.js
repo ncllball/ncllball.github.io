@@ -87,10 +87,17 @@ const sp = facts.sponsorship || {};
 const sponsor = sp.approved
 	? [`| Package | Price |`, `|---|---|`,
 		`| One team, A through Seniors | ${money(sp.teamABtoSeniors)} |`,
-		`| One team, Tee Ball or Kindy | ${money(sp.teamTeeKindy)} |`,
+		`| Tee Ball, all teams (one sponsor) | ${sp.teeBallBundle ? money(sp.teeBallBundle) : "to be set"} |`,
+		`| Kindy, all teams (one sponsor) | ${sp.kindyBundle ? money(sp.kindyBundle) : "to be set"} |`,
 		`| All-Stars presenting sponsor | ${money(sp.allStarsPresenting)} |`,
 		`| All-Stars team supporter | ${money(sp.allStarsTeamSupporter)} |`].join("\n")
-	: `**Pending approval.** The 2027 sponsor prices are drafts until the President approves them; they'll show here then. Past prices: ask Sponsorships (sponsorships@ncllball.com).`;
+	: (sp.voted && sp.voted.teamABtoSeniors)
+		? [`| Package | Price |`, `|---|---|`,
+			`| One team, A through Seniors | ${money(sp.teamABtoSeniors)} (voted ${String(sp.voted.teamABtoSeniors).replace(/ .*/, "")}) |`,
+			`| Tee Ball, all teams (one sponsor) | ${sp.teeBallBundle ? money(sp.teeBallBundle) : "to be set"} |`,
+			`| Kindy, all teams (one sponsor) | ${sp.kindyBundle ? money(sp.kindyBundle) : "to be set"} |`,
+			`| All-Stars sponsors | pending approval |`].join("\n")
+		: `**Pending approval.** The 2027 sponsor prices are drafts until the President approves them; they'll show here then. Past prices: ask Sponsorships (sponsorships@ncllball.com).`;
 
 const m = facts.money || {};
 const don = v(m.donationLevels) || {};

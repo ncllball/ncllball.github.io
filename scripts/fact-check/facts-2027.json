@@ -2581,11 +2581,15 @@
  },
  "sponsorship": {
   "teamABtoSeniors": 1250,
-  "teamTeeKindy": 800,
+  "teamTeeKindy": null,
+  "teeBallBundle": null,
+  "kindyBundle": null,
+  "teeKindySoldAs": "division bundles, not per team: one sponsor takes all of Tee Ball, and one all of Kindy (as every year on record: Tee Ball $1,500 in 2016-17, $1,800 in 2018-19 and 2026, $1,850 in 2020; Kindy $2,400 in 2026). 2027 bundle prices not set yet (John, 2026-12-15). teamTeeKindy is kept empty for older readers",
+  "voted": {"teamABtoSeniors": "2026-12-15 (board)"},
   "allStarsPresenting": 5000,
   "allStarsTeamSupporter": 750,
   "approved": false,
-  "status": "team sponsorship (A through Seniors) $1,250: voted by the board 2026-12-15. The other tiers (Tee Ball/Kindy, All-Stars) are still the draft planning numbers; the President has not approved them yet",
+  "status": "team sponsorship (A through Seniors) $1,250: voted by the board 2026-12-15. Tee Ball and Kindy are sold as division bundles (prices not set yet). All-Stars tiers are still the draft planning numbers, not approved",
   "flowsTo": "the sponsor menu and Helping Hub card on ncllball.com, the wiki's Sponsorship & Fundraising page, and the Sponsor Agreement script in the 2027 outreach log (it reads this block). When the President approves, update the numbers here and set approved to true.",
   "checked": "2026-12-15"
  },
